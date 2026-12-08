@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FouseGuard Antivirus вЂ” РўРІРѕР№ РџРљ РїРѕРґ Р·Р°С‰РёС‚РѕР№</title>
-  <meta name="description" content="FouseGuard вЂ” СЃРѕРІСЂРµРјРµРЅРЅС‹Р№ Р°РЅС‚РёРІРёСЂСѓСЃ СЃ РёРіСЂРѕРІС‹Рј Р±СѓСЃС‚РѕРј FPS, РјРЅРѕРіРѕСЃР»РѕР№РЅС‹Рј СЃРєР°РЅРёСЂРѕРІР°РЅРёРµРј Рё РґРёР°РіРЅРѕСЃС‚РёРєРѕР№ СЃРёСЃС‚РµРјС‹. РЎРєР°С‡Р°С‚СЊ Р±РµСЃРїР»Р°С‚РЅРѕ РґР»СЏ Windows." />
+  <title>FouseGuard Antivirus — Твой ПК под защитой</title>
+  <meta name="description" content="FouseGuard — современный антивирус с игровым бустом FPS, многослойным сканированием и диагностикой системы. Скачать бесплатно для Windows." />
   <meta property="og:title" content="FouseGuard Antivirus" />
-  <meta property="og:description" content="РўРІРѕР№ РџРљ РїРѕРґ Р·Р°С‰РёС‚РѕР№. РўРІРѕР№ FPS РЅР° РјР°РєСЃРёРјСѓРјРµ." />
+  <meta property="og:description" content="Твой ПК под защитой. Твой FPS на максимуме." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
     html { scroll-behavior: smooth; }
     body { background-color: #05060f; color: #e6ecff; overflow-x: hidden; }
 
-    /* Р¤РѕРЅРѕРІРѕРµ СЃРІРµС‡РµРЅРёРµ */
+    /* Фоновое свечение */
     .bg-aurora::before, .bg-aurora::after {
       content: ""; position: fixed; border-radius: 9999px;
       filter: blur(120px); z-index: -2; pointer-events: none;
@@ -121,7 +121,7 @@
     }
     .stat { font-family: 'JetBrains Mono', monospace; }
 
-    /* FAQ Р°РєРєРѕСЂРґРµРѕРЅ */
+    /* FAQ аккордеон */
     details.faq {
       border: 1px solid rgba(255,255,255,.10);
       border-radius: 1rem; background: rgba(255,255,255,.04);
@@ -170,10 +170,9 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-8 text-sm text-white/60 font-medium">
-          <a href="#features" class="hover:text-white transition">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</a>
+          <a href="#features" class="hover:text-white transition">Возможности</a>
           <a href="#premium" class="hover:text-white transition">Premium</a><a href="article.html" class="hover:text-white transition">Блог</a>
-          <a href="article.html" class="hover:text-white transition text-white">Р‘Р»РѕРі</a>
-          <a href="#author" class="hover:text-white transition">РђРІС‚РѕСЂ</a>
+          <a href="#author" class="hover:text-white transition">Автор</a>
           <a href="#faq" class="hover:text-white transition">FAQ</a>
         </nav>
 
@@ -183,7 +182,7 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
             </svg>
-            РЎРєР°С‡Р°С‚СЊ
+            Скачать
           </a>
           <button id="burger" class="md:hidden grid place-items-center w-10 h-10 rounded-lg border border-white/10 text-white/80">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -195,13 +194,12 @@
 
       <div id="mobileMenu" class="md:hidden hidden pb-4">
         <div class="glass p-4 flex flex-col gap-1 text-sm">
-          <a href="#features" class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white/80">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</a>
+          <a href="#features" class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white/80">Возможности</a>
           <a href="#premium"  class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white/80">Premium</a><a href="article.html" class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white">Блог</a>
-          <a href="article.html" class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white">Р‘Р»РѕРі</a>
-          <a href="#author"   class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white/80">РђРІС‚РѕСЂ</a>
+          <a href="#author"   class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white/80">Автор</a>
           <a href="#faq"      class="px-3 py-2.5 rounded-lg hover:bg-white/5 text-white/80">FAQ</a>
           <a href="https://disk.yandex.ru/d/4UiTn_2wcP52Pg" target="_blank" rel="noopener"
-             class="btn-neon mt-2 px-4 py-3 text-center text-sm">РЎРєР°С‡Р°С‚СЊ РґР»СЏ Windows</a>
+             class="btn-neon mt-2 px-4 py-3 text-center text-sm">Скачать для Windows</a>
         </div>
       </div>
     </div>
@@ -215,7 +213,7 @@
           <div class="flex justify-center lg:justify-start mb-6">
             <span class="badge-live">
               <span class="dot"></span>
-              v7.0.0 Beta вЂ” РѕС‚РєСЂС‹С‚С‹Р№ Р±РµС‚Р°-С‚РµСЃС‚
+              v7.0.0 Beta — открытый бета-тест
             </span>
           </div>
 
@@ -225,8 +223,8 @@
           </h1>
 
           <p class="mt-5 text-base sm:text-lg md:text-xl text-white/65 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            РўРІРѕР№ РџРљ РїРѕРґ Р·Р°С‰РёС‚РѕР№. РўРІРѕР№ FPS РЅР° РјР°РєСЃРёРјСѓРјРµ.<br class="hidden sm:block"/>
-            <span class="text-white/40">РњРЅРѕРіРѕСЃР»РѕР№РЅРѕРµ СЃРєР°РЅРёСЂРѕРІР°РЅРёРµ, С‡РµСЃС‚РЅС‹Р№ РёРіСЂРѕРІРѕР№ Р±СѓСЃС‚ Рё РґРёР°РіРЅРѕСЃС‚РёРєР° РІ РѕРґРЅРѕРј РїСЂРёР»РѕР¶РµРЅРёРё.</span>
+            Твой ПК под защитой. Твой FPS на максимуме.<br class="hidden sm:block"/>
+            <span class="text-white/40">Многослойное сканирование, честный игровой буст и диагностика в одном приложении.</span>
           </p>
 
           <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
@@ -235,10 +233,10 @@
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
               </svg>
-              РЎРєР°С‡Р°С‚СЊ РґР»СЏ Windows
+              Скачать для Windows
             </a>
             <a href="#features" class="btn-ghost inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold">
-              РЈР·РЅР°С‚СЊ Р±РѕР»СЊС€Рµ
+              Узнать больше
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
               </svg>
@@ -248,7 +246,7 @@
           <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto lg:mx-0">
             <div class="glass px-3 py-3 text-center">
               <div class="stat text-neon text-lg sm:text-xl font-bold">24/7</div>
-              <div class="text-[11px] sm:text-xs text-white/45 mt-0.5">Р—Р°С‰РёС‚Р°</div>
+              <div class="text-[11px] sm:text-xs text-white/45 mt-0.5">Защита</div>
             </div>
             <div class="glass px-3 py-3 text-center">
               <div class="stat text-violet text-lg sm:text-xl font-bold">YARA</div>
@@ -271,7 +269,7 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
                 </div>
-                <div class="text-[10px] font-mono text-white/40 tracking-widest">FOUSEGUARD В· v7.0.0</div>
+                <div class="text-[10px] font-mono text-white/40 tracking-widest">FOUSEGUARD · v7.0.0</div>
               </div>
 
               <div class="rounded-2xl border border-neon/25 bg-neon/5 p-4 flex items-center gap-3">
@@ -282,7 +280,7 @@
                   </svg>
                 </div>
                 <div class="flex-1">
-                  <div class="text-sm font-semibold text-white">РЎРёСЃС‚РµРјР° Р·Р°С‰РёС‰РµРЅР°</div>
+                  <div class="text-sm font-semibold text-white">Система защищена</div>
                   <div class="text-[11px] text-white/45 font-mono">last scan: 2 min ago</div>
                 </div>
                 <span class="text-[10px] font-mono text-neon border border-neon/40 rounded-md px-2 py-1">OK</span>
@@ -325,12 +323,12 @@
   <section id="features" class="relative py-20 sm:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="badge-live mb-5"><span class="dot"></span>РїРѕС‡РµРјСѓ FouseGuard</span>
+        <span class="badge-live mb-5"><span class="dot"></span>почему FouseGuard</span>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-4">
-          Р‘РѕР»СЊС€Рµ, С‡РµРј <span class="gradient-text neon-text">Р°РЅС‚РёРІРёСЂСѓСЃ</span>
+          Больше, чем <span class="gradient-text neon-text">антивирус</span>
         </h2>
         <p class="mt-4 text-white/55 text-base sm:text-lg">
-          РњС‹ РЅРµ РїСЂРѕСЃС‚Рѕ Р»РѕРІРёРј РІРёСЂСѓСЃС‹ вЂ” РјС‹ Р·Р°Р±РѕС‚РёРјСЃСЏ Рѕ СЃРєРѕСЂРѕСЃС‚Рё, СЃС‚Р°Р±РёР»СЊРЅРѕСЃС‚Рё Рё СѓРґРѕР±СЃС‚РІРµ С‚РІРѕРµРіРѕ РџРљ.
+          Мы не просто ловим вирусы — мы заботимся о скорости, стабильности и удобстве твоего ПК.
         </p>
       </div>
 
@@ -342,9 +340,9 @@
               <path d="m8.5 12 2.5 2.5 4.5-4.5"/>
             </svg>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">РњРЅРѕРіРѕСЃР»РѕР№РЅРѕРµ СЃРєР°РЅРёСЂРѕРІР°РЅРёРµ</h3>
+          <h3 class="text-white font-bold text-lg mb-2">Многослойное сканирование</h3>
           <p class="text-white/55 text-sm leading-relaxed">
-            РЎРёРіРЅР°С‚СѓСЂС‹ <span class="text-neon font-mono text-xs">YARA</span> + РґРІРёР¶РѕРє <span class="text-neon font-mono text-xs">ClamAV</span>. Р›РѕРІРёРј С‚Рѕ, С‡С‚Рѕ РїСЂРѕРїСѓСЃРєР°СЋС‚ РґСЂСѓРіРёРµ.
+            Сигнатуры <span class="text-neon font-mono text-xs">YARA</span> + движок <span class="text-neon font-mono text-xs">ClamAV</span>. Ловим то, что пропускают другие.
           </p>
         </article>
 
@@ -354,9 +352,9 @@
               <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
             </svg>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Р§РµСЃС‚РЅС‹Р№ РРіСЂРѕРІРѕР№ Р‘СѓСЃС‚</h3>
+          <h3 class="text-white font-bold text-lg mb-2">Честный Игровой Буст</h3>
           <p class="text-white/55 text-sm leading-relaxed">
-            РћС‚РєР»СЋС‡Р°РµРј С„РѕРЅРѕРІСѓСЋ РЅР°РіСЂСѓР·РєСѓ, РѕСЃРІРѕР±РѕР¶РґР°РµРј СЂРµСЃСѓСЂСЃС‹ вЂ” СЂРµР°Р»СЊРЅС‹Р№ РїСЂРёСЂРѕСЃС‚ <span class="text-violet font-semibold">FPS</span> РІ РёРіСЂР°С….
+            Отключаем фоновую нагрузку, освобождаем ресурсы — реальный прирост <span class="text-violet font-semibold">FPS</span> в играх.
           </p>
         </article>
 
@@ -366,9 +364,9 @@
               <path d="M14 14.76V5a2 2 0 1 0-4 0v9.76a4 4 0 1 0 4 0Z"/>
             </svg>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Р”РёР°РіРЅРѕСЃС‚РёРєР° СЃРёСЃС‚РµРјС‹</h3>
+          <h3 class="text-white font-bold text-lg mb-2">Диагностика системы</h3>
           <p class="text-white/55 text-sm leading-relaxed">
-            РўРµРјРїРµСЂР°С‚СѓСЂС‹ CPU/GPU, Р·Р°РіСЂСѓР·РєР°, СЃРѕСЃС‚РѕСЏРЅРёРµ РґРёСЃРєРѕРІ вЂ” РІСЃС‘ РІ РѕРґРЅРѕРј РІРёРґР¶РµС‚Рµ, Р±РµР· СЃС‚РѕСЂРѕРЅРЅРёС… СѓС‚РёР»РёС‚.
+            Температуры CPU/GPU, загрузка, состояние дисков — всё в одном виджете, без сторонних утилит.
           </p>
         </article>
 
@@ -380,9 +378,9 @@
               <path d="M17 4h2a2 2 0 0 1 0 4h-1M7 4H5a2 2 0 0 0 0 4h1"/>
             </svg>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Р‘РѕР¶РµСЃС‚РІРµРЅРЅС‹Р№ РџР°РЅС‚РµРѕРЅ</h3>
+          <h3 class="text-white font-bold text-lg mb-2">Божественный Пантеон</h3>
           <p class="text-white/55 text-sm leading-relaxed">
-            Р”РѕСЃС‚РёР¶РµРЅРёСЏ Рё Р°С‡РёРІРєРё Р·Р° Р·Р°С‰РёС‚Сѓ РџРљ. РџСЂРѕРєР°С‡РёРІР°Р№ Р·Р°С‰РёС‚Сѓ вЂ” РѕС‚РєСЂС‹РІР°Р№ С‚РёС‚СѓР»С‹ РџР°РЅС‚РµРѕРЅР°.
+            Достижения и ачивки за защиту ПК. Прокачивай защиту — открывай титулы Пантеона.
           </p>
         </article>
       </div>
@@ -390,10 +388,10 @@
       <div class="mt-24">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Р’СЃС‘ СЌС‚Рѕ вЂ” <span class="text-neon">СѓР¶Рµ РІ Р±РµСЃРїР»Р°С‚РЅРѕР№ РІРµСЂСЃРёРё</span>
+            Всё это — <span class="text-neon">уже в бесплатной версии</span>
           </h3>
           <p class="mt-3 text-white/50 text-sm sm:text-base">
-            Р‘Р°Р·РѕРІС‹Р№ С„СѓРЅРєС†РёРѕРЅР°Р» РґРѕСЃС‚СѓРїРµРЅ РІСЃРµРј. Р‘РµР· СЂРµРєР»Р°РјС‹ Рё РЅР°РІСЏР·Р°РЅРЅС‹С… РїРѕРґРїРёСЃРѕРє.
+            Базовый функционал доступен всем. Без рекламы и навязанных подписок.
           </p>
         </div>
 
@@ -406,8 +404,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-white font-semibold">Р’РёРґР¶РµС‚ РЅР° СЂР°Р±РѕС‡РёР№ СЃС‚РѕР»</h4>
-              <p class="text-white/45 text-sm mt-1">РЎС‚Р°С‚СѓСЃ Р·Р°С‰РёС‚С‹ Рё РЅР°РіСЂСѓР·РєР° СЃРёСЃС‚РµРјС‹ РІСЃРµРіРґР° РЅР° РІРёРґСѓ.</p>
+              <h4 class="text-white font-semibold">Виджет на рабочий стол</h4>
+              <p class="text-white/45 text-sm mt-1">Статус защиты и нагрузка системы всегда на виду.</p>
             </div>
           </div>
 
@@ -419,8 +417,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-white font-semibold">Real-time Р·Р°С‰РёС‚Р°</h4>
-              <p class="text-white/45 text-sm mt-1">РњРѕРЅРёС‚РѕСЂРёРЅРі С„Р°Р№Р»РѕРІ Рё РїСЂРѕС†РµСЃСЃРѕРІ РІ СЂРµР°Р»СЊРЅРѕРј РІСЂРµРјРµРЅРё.</p>
+              <h4 class="text-white font-semibold">Real-time защита</h4>
+              <p class="text-white/45 text-sm mt-1">Мониторинг файлов и процессов в реальном времени.</p>
             </div>
           </div>
 
@@ -431,8 +429,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-white font-semibold">РљР°СЂР°РЅС‚РёРЅ</h4>
-              <p class="text-white/45 text-sm mt-1">РћРїР°СЃРЅС‹Рµ С„Р°Р№Р»С‹ РёР·РѕР»РёСЂРѕРІР°РЅС‹ вЂ” РјРѕР¶РЅРѕ РІРѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РІ Р»СЋР±РѕР№ РјРѕРјРµРЅС‚.</p>
+              <h4 class="text-white font-semibold">Карантин</h4>
+              <p class="text-white/45 text-sm mt-1">Опасные файлы изолированы — можно восстановить в любой момент.</p>
             </div>
           </div>
 
@@ -443,8 +441,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-white font-semibold">РђРІС‚Рѕ-РѕР±РЅРѕРІР»РµРЅРёСЏ Р±Р°Р·</h4>
-              <p class="text-white/45 text-sm mt-1">РЎРІРµР¶РёРµ СЃРёРіРЅР°С‚СѓСЂС‹ СѓРіСЂРѕР· РїРѕРґС‚СЏРіРёРІР°СЋС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё.</p>
+              <h4 class="text-white font-semibold">Авто-обновления баз</h4>
+              <p class="text-white/45 text-sm mt-1">Свежие сигнатуры угроз подтягиваются автоматически.</p>
             </div>
           </div>
 
@@ -455,8 +453,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-white font-semibold">РџР»Р°РЅРёСЂРѕРІС‰РёРє СЃРєР°РЅРёСЂРѕРІР°РЅРёСЏ</h4>
-              <p class="text-white/45 text-sm mt-1">РџСЂРѕРІРµСЂРєР° РџРљ РїРѕ СЂР°СЃРїРёСЃР°РЅРёСЋ вЂ” РЅР°РїСЂРёРјРµСЂ, РЅРѕС‡СЊСЋ, РєРѕРіРґР° С‚С‹ СЃРїРёС€СЊ.</p>
+              <h4 class="text-white font-semibold">Планировщик сканирования</h4>
+              <p class="text-white/45 text-sm mt-1">Проверка ПК по расписанию — например, ночью, когда ты спишь.</p>
             </div>
           </div>
 
@@ -468,8 +466,8 @@
               </svg>
             </div>
             <div>
-              <h4 class="text-white font-semibold">РЈРјРЅС‹Рµ СѓРІРµРґРѕРјР»РµРЅРёСЏ</h4>
-              <p class="text-white/45 text-sm mt-1">РќРёС‡РµРіРѕ РЅРµ РїСЂРѕРїСѓСЃС‚РёС€СЊ вЂ” РЅРѕ Рё СЃРїР°РјРёС‚СЊ РЅРµ Р±СѓРґРµРј.</p>
+              <h4 class="text-white font-semibold">Умные уведомления</h4>
+              <p class="text-white/45 text-sm mt-1">Ничего не пропустишь — но и спамить не будем.</p>
             </div>
           </div>
         </div>
@@ -485,10 +483,10 @@
           <span class="dot" style="background:#e0b354;box-shadow:0 0 10px #e0b354;"></span>premium
         </span>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-4">
-          Р‘РѕР»СЊС€Рµ <span class="text-gold" style="text-shadow:0 0 22px rgba(224,179,84,.5);">РІРѕР·РјРѕР¶РЅРѕСЃС‚РµР№</span>
+          Больше <span class="text-gold" style="text-shadow:0 0 22px rgba(224,179,84,.5);">возможностей</span>
         </h2>
         <p class="mt-4 text-white/55 text-base sm:text-lg">
-          Р Р°СЃС€РёСЂРµРЅРЅС‹Р№ РёРіСЂРѕРІРѕР№ Р±СѓСЃС‚, РїСЂРёРѕСЂРёС‚РµС‚РЅР°СЏ РїРѕРґРґРµСЂР¶РєР° Рё СЌРєСЃРєР»СЋР·РёРІРЅС‹Рµ С‚РёС‚СѓР»С‹ РџР°РЅС‚РµРѕРЅР°.
+          Расширенный игровой буст, приоритетная поддержка и эксклюзивные титулы Пантеона.
         </p>
       </div>
 
@@ -500,83 +498,83 @@
             </svg>
           </div>
           <div class="text-sm">
-            <span class="text-white font-semibold">РРґС‘С‚ РѕС‚РєСЂС‹С‚С‹Р№ Р±РµС‚Р°-С‚РµСЃС‚ v7.0.0.</span>
-            <span class="text-white/55"> Р’СЃРµ С‚Р°СЂРёС„С‹ Premium РІС‹РґР°СЋС‚СЃСЏ <span class="text-neon font-semibold">Р±РµСЃРїР»Р°С‚РЅРѕ</span> СѓС‡Р°СЃС‚РЅРёРєР°Рј Р±РµС‚Р°-С‚РµСЃС‚Р°.</span>
+            <span class="text-white font-semibold">Идёт открытый бета-тест v7.0.0.</span>
+            <span class="text-white/55"> Все тарифы Premium выдаются <span class="text-neon font-semibold">бесплатно</span> участникам бета-теста.</span>
           </div>
         </div>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="glass p-6 flex flex-col">
-          <h3 class="text-white font-bold text-lg">1 РґРµРЅСЊ</h3>
-          <p class="text-white/45 text-sm mt-1">РџРѕРїСЂРѕР±РѕРІР°С‚СЊ Р±РµР· РѕР±СЏР·Р°С‚РµР»СЊСЃС‚РІ</p>
+          <h3 class="text-white font-bold text-lg">1 день</h3>
+          <p class="text-white/45 text-sm mt-1">Попробовать без обязательств</p>
           <div class="mt-5 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-white">100<span class="text-lg text-white/50">в‚Ѕ</span></span>
-            <span class="text-xs text-white/35 line-through">140в‚Ѕ</span>
+            <span class="text-3xl font-extrabold text-white">100<span class="text-lg text-white/50">₽</span></span>
+            <span class="text-xs text-white/35 line-through">140₽</span>
           </div>
           <ul class="mt-5 space-y-2.5 text-sm text-white/60 flex-1">
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р’СЃРµ Р±Р°Р·РѕРІС‹Рµ С„СѓРЅРєС†РёРё</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р Р°СЃС€РёСЂРµРЅРЅС‹Р№ FPS-Р±СѓСЃС‚</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> РџСЂРёРѕСЂРёС‚РµС‚РЅС‹Рµ СЃРёРіРЅР°С‚СѓСЂС‹</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Все базовые функции</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Расширенный FPS-буст</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Приоритетные сигнатуры</li>
           </ul>
-          <a href="#author" class="btn-ghost mt-6 w-full text-center py-2.5 text-sm font-semibold">РџРѕР»СѓС‡РёС‚СЊ</a>
+          <a href="#author" class="btn-ghost mt-6 w-full text-center py-2.5 text-sm font-semibold">Получить</a>
         </div>
 
         <div class="glass p-6 flex flex-col">
-          <h3 class="text-white font-bold text-lg">7 РґРЅРµР№</h3>
-          <p class="text-white/45 text-sm mt-1">РќР° РЅРµРґРµР»СЋ РїРѕР»РЅРѕРіРѕ РґРѕСЃС‚СѓРїР°</p>
+          <h3 class="text-white font-bold text-lg">7 дней</h3>
+          <p class="text-white/45 text-sm mt-1">На неделю полного доступа</p>
           <div class="mt-5 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-white">250<span class="text-lg text-white/50">в‚Ѕ</span></span>
-            <span class="text-xs text-white/35 line-through">400в‚Ѕ</span>
+            <span class="text-3xl font-extrabold text-white">250<span class="text-lg text-white/50">₽</span></span>
+            <span class="text-xs text-white/35 line-through">400₽</span>
           </div>
           <ul class="mt-5 space-y-2.5 text-sm text-white/60 flex-1">
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р’СЃС‘ РёР· В«1 РґРµРЅСЊВ»</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р‘РѕР¶РµСЃС‚РІРµРЅРЅС‹Р№ РџР°РЅС‚РµРѕРЅ</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р­РєСЃРїРѕСЂС‚ РѕС‚С‡С‘С‚РѕРІ</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Всё из «1 день»</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Божественный Пантеон</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Экспорт отчётов</li>
           </ul>
-          <a href="#author" class="btn-ghost mt-6 w-full text-center py-2.5 text-sm font-semibold">РџРѕР»СѓС‡РёС‚СЊ</a>
+          <a href="#author" class="btn-ghost mt-6 w-full text-center py-2.5 text-sm font-semibold">Получить</a>
         </div>
 
         <div class="relative p-6 flex flex-col rounded-2xl border border-gold/50"
              style="background:linear-gradient(160deg, rgba(224,179,84,.10), rgba(0,229,255,.05) 60%, rgba(0,0,0,0) 100%);
                     box-shadow:0 0 40px rgba(224,179,84,.18), inset 0 0 0 1px rgba(224,179,84,.08);">
           <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-gold text-black">
-            в… РџРѕРїСѓР»СЏСЂРЅС‹Р№
+            ★ Популярный
           </div>
-          <h3 class="text-gold font-bold text-lg">30 РґРЅРµР№</h3>
-          <p class="text-white/55 text-sm mt-1">РћРїС‚РёРјР°Р»СЊРЅС‹Р№ РІС‹Р±РѕСЂ</p>
+          <h3 class="text-gold font-bold text-lg">30 дней</h3>
+          <p class="text-white/55 text-sm mt-1">Оптимальный выбор</p>
           <div class="mt-5 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-white">400<span class="text-lg text-white/50">в‚Ѕ</span></span>
-            <span class="text-xs text-white/35 line-through">700в‚Ѕ</span>
+            <span class="text-3xl font-extrabold text-white">400<span class="text-lg text-white/50">₽</span></span>
+            <span class="text-xs text-white/35 line-through">700₽</span>
           </div>
           <ul class="mt-5 space-y-2.5 text-sm text-white/70 flex-1">
-            <li class="flex gap-2"><span class="text-gold">вњ“</span> Р’СЃС‘ РёР· В«7 РґРЅРµР№В»</li>
-            <li class="flex gap-2"><span class="text-gold">вњ“</span> РњР°РєСЃРёРјР°Р»СЊРЅС‹Р№ FPS-Р±СѓСЃС‚</li>
-            <li class="flex gap-2"><span class="text-gold">вњ“</span> РџСЂРёРѕСЂРёС‚РµС‚РЅР°СЏ РїРѕРґРґРµСЂР¶РєР°</li>
-            <li class="flex gap-2"><span class="text-gold">вњ“</span> Р Р°РЅРЅРёР№ РґРѕСЃС‚СѓРї Рє С„РёС‡Р°Рј</li>
+            <li class="flex gap-2"><span class="text-gold">✓</span> Всё из «7 дней»</li>
+            <li class="flex gap-2"><span class="text-gold">✓</span> Максимальный FPS-буст</li>
+            <li class="flex gap-2"><span class="text-gold">✓</span> Приоритетная поддержка</li>
+            <li class="flex gap-2"><span class="text-gold">✓</span> Ранний доступ к фичам</li>
           </ul>
-          <a href="#author" class="btn-neon mt-6 w-full text-center py-2.5 text-sm">РџРѕР»СѓС‡РёС‚СЊ</a>
+          <a href="#author" class="btn-neon mt-6 w-full text-center py-2.5 text-sm">Получить</a>
         </div>
 
         <div class="glass p-6 flex flex-col">
-          <h3 class="text-white font-bold text-lg">1 РіРѕРґ</h3>
-          <p class="text-white/45 text-sm mt-1">РњР°РєСЃРёРјР°Р»СЊРЅР°СЏ РІС‹РіРѕРґР°</p>
+          <h3 class="text-white font-bold text-lg">1 год</h3>
+          <p class="text-white/45 text-sm mt-1">Максимальная выгода</p>
           <div class="mt-5 flex items-baseline gap-2">
-            <span class="text-3xl font-extrabold text-white">1 700<span class="text-lg text-white/50">в‚Ѕ</span></span>
-            <span class="text-xs text-white/35 line-through">2 500в‚Ѕ</span>
+            <span class="text-3xl font-extrabold text-white">1 700<span class="text-lg text-white/50">₽</span></span>
+            <span class="text-xs text-white/35 line-through">2 500₽</span>
           </div>
           <ul class="mt-5 space-y-2.5 text-sm text-white/60 flex-1">
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р’СЃС‘ РёР· В«30 РґРЅРµР№В»</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р­РєСЃРєР»СЋР·РёРІРЅС‹Рµ С‚РёС‚СѓР»С‹</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> РџРµСЂСЃРѕРЅР°Р»СЊРЅР°СЏ РїРѕРґРґРµСЂР¶РєР°</li>
-            <li class="flex gap-2"><span class="text-neon">вњ“</span> Р’СЃРµ Р±СѓРґСѓС‰РёРµ С„РёС‡Рё</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Всё из «30 дней»</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Эксклюзивные титулы</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Персональная поддержка</li>
+            <li class="flex gap-2"><span class="text-neon">✓</span> Все будущие фичи</li>
           </ul>
-          <a href="#author" class="btn-ghost mt-6 w-full text-center py-2.5 text-sm font-semibold">РџРѕР»СѓС‡РёС‚СЊ</a>
+          <a href="#author" class="btn-ghost mt-6 w-full text-center py-2.5 text-sm font-semibold">Получить</a>
         </div>
       </div>
 
       <p class="text-center text-white/35 text-xs mt-8 font-mono">
-        РћРїР»Р°С‚Р° РїРѕРєР° РЅРµ РїРѕРґРєР»СЋС‡РµРЅР° вЂ” РІСЃРµ РєР»СЋС‡Рё РІС‹РґР°СЋС‚СЃСЏ РІСЂСѓС‡РЅСѓСЋ С‡РµСЂРµР· РїРѕРґРґРµСЂР¶РєСѓ РІ СЂР°РјРєР°С… Р±РµС‚Р°-С‚РµСЃС‚Р°.
+        Оплата пока не подключена — все ключи выдаются вручную через поддержку в рамках бета-теста.
       </p>
     </div>
   </section>
@@ -597,16 +595,16 @@
           </div>
 
           <div class="text-center md:text-left">
-            <div class="text-[11px] font-mono tracking-widest text-white/40 mb-1">MASTERSKAYA В· FOUSETM</div>
+            <div class="text-[11px] font-mono tracking-widest text-white/40 mb-1">MASTERSKAYA · FOUSETM</div>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Р”Р°РЅРёРёР» <span class="text-neon">(FouseTM)</span>
+              Даниил <span class="text-neon">(FouseTM)</span>
             </h2>
-            <p class="text-white/55 text-sm mt-1">РЎРѕР·РґР°С‚РµР»СЊ FouseGuard В· Р Р°Р·СЂР°Р±РѕС‚РєР° СЃ РЅСѓР»СЏ</p>
+            <p class="text-white/55 text-sm mt-1">Создатель FouseGuard · Разработка с нуля</p>
             <p class="text-white/55 text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
-              РџРёС€Сѓ Р°РЅС‚РёРІРёСЂСѓСЃ РЅР° <span class="text-white font-semibold">Python / PySide6</span>.
-              Р¦РµР»СЊ вЂ” СЃРґРµР»Р°С‚СЊ Р»С‘РіРєРёР№, С‡РµСЃС‚РЅС‹Р№ Р·Р°С‰РёС‚РЅРёРє РґР»СЏ РіРµР№РјРµСЂРѕРІ: Р±РµР· СЂРµРєР»Р°РјС‹, С‚РµР»РµРјРµС‚СЂРёРё
-              Рё Р»РёС€РЅРёС… В«С„РёС€РµРєВ», РєРѕС‚РѕСЂС‹Рµ Р¶СЂСѓС‚ СЂРµСЃСѓСЂСЃС‹. FouseGuard вЂ” СЌС‚Рѕ РјРѕР№ Р»РёС‡РЅС‹Р№ РїСЂРѕРµРєС‚,
-              Рё СЏ РѕС‚РєСЂС‹С‚Рѕ РѕС‚РІРµС‡Р°СЋ Р·Р° РєР°Р¶РґС‹Р№ СЂРµР»РёР·.
+              Пишу антивирус на <span class="text-white font-semibold">Python / PySide6</span>.
+              Цель — сделать лёгкий, честный защитник для геймеров: без рекламы, телеметрии
+              и лишних «фишек», которые жрут ресурсы. FouseGuard — это мой личный проект,
+              и я открыто отвечаю за каждый релиз.
             </p>
 
             <div class="mt-5 flex flex-wrap gap-3 justify-center md:justify-start">
@@ -625,7 +623,7 @@
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                 </svg>
-                РќР°РїРёСЃР°С‚СЊ РІ РїРѕРґРґРµСЂР¶РєСѓ
+                Написать в поддержку
               </a>
             </div>
           </div>
@@ -634,17 +632,17 @@
     </div>
   </section>
 
-  <!-- ============ Р‘Р›РћР“ / РЎРўРђРўР¬Р ============ -->
+  <!-- ============ БЛОГ / СТАТЬИ ============ -->
   <section id="blog" class="relative py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="glass p-8 sm:p-10 relative overflow-hidden group hover:border-neon/40 transition-all duration-300">
         <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-neon/10 blur-2xl rounded-full group-hover:bg-neon/20 transition-all"></div>
         <div class="flex flex-col md:flex-row items-center gap-8 relative z-10">
           <div class="flex-1 text-center md:text-left">
-            <div class="text-neon font-mono text-xs tracking-widest mb-2 uppercase">Р‘Р»РѕРі В· РћР±Р·РѕСЂ</div>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">FouseGuard вЂ” Р·Р°С‰РёС‚Р° Р±РµР· РїСЂРѕСЃР°РґРѕРє FPS</h3>
-            <p class="text-white/60 text-sm sm:text-base leading-relaxed mb-6">РљР°Рє СѓСЃС‚СЂРѕРµРЅ Р°РЅС‚РёРІРёСЂСѓСЃ, РїРѕС‡РµРјСѓ РѕРЅ РЅРµ РјРµС€Р°РµС‚ РёРіСЂР°Рј, Р·Р°С‡РµРј РЅСѓР¶РЅС‹ РїСЂР°РІР° Р°РґРјРёРЅР° Рё РїРѕС‡РµРјСѓ 54 РёР· 56 Р°РЅС‚РёРІРёСЂСѓСЃРѕРІ РЅР° VirusTotal РїСЂРёР·РЅР°Р»Рё РµРіРѕ Р±РµР·РѕРїР°СЃРЅС‹Рј. РџРѕРґСЂРѕР±РЅС‹Р№ СЂР°Р·Р±РѕСЂ РІ РЅР°С€РµР№ РЅРѕРІРѕР№ СЃС‚Р°С‚СЊРµ.</p>
-            <a href="article.html" class="btn-neon inline-flex items-center gap-2 px-6 py-3 text-sm">Р§РёС‚Р°С‚СЊ СЃС‚Р°С‚СЊСЋ <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <div class="text-neon font-mono text-xs tracking-widest mb-2 uppercase">Блог · Обзор</div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">FouseGuard — защита без просадок FPS</h3>
+            <p class="text-white/60 text-sm sm:text-base leading-relaxed mb-6">Как устроен антивирус, почему он не мешает играм, зачем нужны права админа и почему 54 из 56 антивирусов на VirusTotal признали его безопасным. Подробный разбор в нашей новой статье.</p>
+            <a href="article.html" class="btn-neon inline-flex items-center gap-2 px-6 py-3 text-sm">Читать статью <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
           <div class="hidden md:grid w-32 h-40 bg-white/5 border border-white/10 rounded-xl place-items-center shadow-[0_0_30px_rgba(0,229,255,0.1)] group-hover:shadow-[0_0_40px_rgba(0,229,255,0.3)] transition-all">
             <svg class="w-12 h-12 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
@@ -659,71 +657,71 @@
       <div class="text-center mb-12">
         <span class="badge-live mb-5"><span class="dot"></span>FAQ</span>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-4">
-          Р§Р°СЃС‚С‹Рµ <span class="gradient-text neon-text">РІРѕРїСЂРѕСЃС‹</span>
+          Частые <span class="gradient-text neon-text">вопросы</span>
         </h2>
         <p class="mt-4 text-white/55 text-base sm:text-lg">
-          Р’СЃС‘, С‡С‚Рѕ С‡Р°С‰Рµ РІСЃРµРіРѕ СЃРїСЂР°С€РёРІР°СЋС‚ РїРµСЂРµРґ СѓСЃС‚Р°РЅРѕРІРєРѕР№.
+          Всё, что чаще всего спрашивают перед установкой.
         </p>
       </div>
 
       <div class="space-y-3">
         <details class="faq" open>
           <summary>
-            <span>Р­С‚Рѕ Р±РµР·РѕРїР°СЃРЅРѕ? РџРѕС‡РµРјСѓ Р°РЅС‚РёРІРёСЂСѓСЃ СЂР°Р·РґР°С‘С‚СЃСЏ С‡РµСЂРµР· РЇРЅРґРµРєСЃ.Р”РёСЃРє?</span>
+            <span>Это безопасно? Почему антивирус раздаётся через Яндекс.Диск?</span>
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            Р”Р°. РљРЅРѕРїРєР° В«РЎРєР°С‡Р°С‚СЊВ» РІРµРґС‘С‚ РЅР° РѕС„РёС†РёР°Р»СЊРЅСѓСЋ РїСѓР±Р»РёС‡РЅСѓСЋ РїР°РїРєСѓ Р°РІС‚РѕСЂР° РЅР° РЇРЅРґРµРєСЃ.Р”РёСЃРєРµ вЂ” СЌС‚Рѕ РїСЂРѕСЃС‚Рѕ Р±РµСЃРїР»Р°С‚РЅС‹Р№ С…РѕСЃС‚РёРЅРі РґР»СЏ Р±РµС‚Р°-СЂРµР»РёР·РѕРІ. Р¤Р°Р№Р» РјРѕР¶РЅРѕ РїСЂРѕРІРµСЂРёС‚СЊ РЅР° <span class="text-neon font-mono">VirusTotal</span> РїРµСЂРµРґ Р·Р°РїСѓСЃРєРѕРј. РљР°Рє С‚РѕР»СЊРєРѕ РїРѕСЏРІРёС‚СЃСЏ РїРѕСЃС‚РѕСЏРЅРЅС‹Р№ С…РѕСЃС‚РёРЅРі, СЃСЃС‹Р»РєР° Р·РґРµСЃСЊ РѕР±РЅРѕРІРёС‚СЃСЏ вЂ” СЌС‚РѕС‚ СЃР°Р№С‚ Рё РµСЃС‚СЊ РѕС„РёС†РёР°Р»СЊРЅС‹Р№ РёСЃС‚РѕС‡РЅРёРє.
+            Да. Кнопка «Скачать» ведёт на официальную публичную папку автора на Яндекс.Диске — это просто бесплатный хостинг для бета-релизов. Файл можно проверить на <span class="text-neon font-mono">VirusTotal</span> перед запуском. Как только появится постоянный хостинг, ссылка здесь обновится — этот сайт и есть официальный источник.
           </div>
         </details>
 
         <details class="faq">
           <summary>
-            <span>Р—Р°С‡РµРј Р°РЅС‚РёРІРёСЂСѓСЃСѓ РїСЂР°РІР° Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°?</span>
+            <span>Зачем антивирусу права администратора?</span>
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            Р“Р»СѓР±РѕРєРѕРµ СЃРєР°РЅРёСЂРѕРІР°РЅРёРµ СЃРёСЃС‚РµРјС‹, РєР°СЂР°РЅС‚РёРЅ, real-time Р·Р°С‰РёС‚Р° Рё FPS-Р±СѓСЃС‚ С‚СЂРµР±СѓСЋС‚ РґРѕСЃС‚СѓРїР° Рє СЃРёСЃС‚РµРјРЅС‹Рј РїСЂРѕС†РµСЃСЃР°Рј Рё СЂРµРµСЃС‚СЂСѓ. Р‘РµР· РїСЂР°РІ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР° Р°РЅС‚РёРІРёСЂСѓСЃ РЅРµ СЃРјРѕР¶РµС‚ СЌС„С„РµРєС‚РёРІРЅРѕ Р·Р°С‰РёС‰Р°С‚СЊ РџРљ. FouseGuard РЅРµ РїРµСЂРµРґР°С‘С‚ РґР°РЅРЅС‹Рµ С‚СЂРµС‚СЊРёРј Р»РёС†Р°Рј.
+            Глубокое сканирование системы, карантин, real-time защита и FPS-буст требуют доступа к системным процессам и реестру. Без прав администратора антивирус не сможет эффективно защищать ПК. FouseGuard не передаёт данные третьим лицам.
           </div>
         </details>
 
         <details class="faq">
           <summary>
-            <span>Р“РґРµ СЃРєР°С‡Р°С‚СЊ FouseGuard?</span>
+            <span>Где скачать FouseGuard?</span>
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            РўРѕР»СЊРєРѕ РїРѕ РєРЅРѕРїРєРµ В«РЎРєР°С‡Р°С‚СЊ РґР»СЏ WindowsВ» РЅР° СЌС‚РѕРј СЃР°Р№С‚Рµ вЂ” РѕРЅР° РІРµРґС‘С‚ РЅР° РѕС„РёС†РёР°Р»СЊРЅСѓСЋ РїР°РїРєСѓ СЂРµР»РёР·РѕРІ. РќРµ СЃРєР°С‡РёРІР°Р№С‚Рµ СЃР±РѕСЂРєРё СЃРѕ СЃС‚РѕСЂРѕРЅРЅРёС… СЃР°Р№С‚РѕРІ: Р·Р° РЅРёС… Р°РІС‚РѕСЂ РѕС‚РІРµС‚СЃС‚РІРµРЅРЅРѕСЃС‚Рё РЅРµ РЅРµСЃС‘С‚.
+            Только по кнопке «Скачать для Windows» на этом сайте — она ведёт на официальную папку релизов. Не скачивайте сборки со сторонних сайтов: за них автор ответственности не несёт.
           </div>
         </details>
 
         <details class="faq">
           <summary>
-            <span>РЎРѕРІРјРµСЃС‚РёРј Р»Рё СЃ РґСЂСѓРіРёРјРё Р°РЅС‚РёРІРёСЂСѓСЃР°РјРё?</span>
+            <span>Совместим ли с другими антивирусами?</span>
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            РќРµ СЂРµРєРѕРјРµРЅРґСѓРµС‚СЃСЏ РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ РґРµСЂР¶Р°С‚СЊ Р°РєС‚РёРІРЅС‹Рј РґСЂСѓРіРѕР№ Р°РЅС‚РёРІРёСЂСѓСЃ вЂ” СЌС‚Рѕ РІС‹Р·С‹РІР°РµС‚ РєРѕРЅС„Р»РёРєС‚С‹ Рё СЃРЅРёР¶Р°РµС‚ РїСЂРѕРёР·РІРѕРґРёС‚РµР»СЊРЅРѕСЃС‚СЊ. РџРµСЂРµРґ СѓСЃС‚Р°РЅРѕРІРєРѕР№ FouseGuard Р»СѓС‡С€Рµ РѕС‚РєР»СЋС‡РёС‚СЊ СЃС‚РѕСЂРѕРЅРЅРёРµ Р·Р°С‰РёС‚С‹.
+            Не рекомендуется одновременно держать активным другой антивирус — это вызывает конфликты и снижает производительность. Перед установкой FouseGuard лучше отключить сторонние защиты.
           </div>
         </details>
 
         <details class="faq">
           <summary>
-            <span>Р§С‚Рѕ РІС…РѕРґРёС‚ РІ Р±РµСЃРїР»Р°С‚РЅСѓСЋ РІРµСЂСЃРёСЋ?</span>
+            <span>Что входит в бесплатную версию?</span>
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            Р’СЃРµ Р±Р°Р·РѕРІС‹Рµ С„СѓРЅРєС†РёРё: real-time Р·Р°С‰РёС‚Р°, СЃРєР°РЅРёСЂРѕРІР°РЅРёРµ YARA/ClamAV, РєР°СЂР°РЅС‚РёРЅ, РІРёРґР¶РµС‚ РЅР° СЂР°Р±РѕС‡РёР№ СЃС‚РѕР», Р°РІС‚Рѕ-РѕР±РЅРѕРІР»РµРЅРёСЏ Р±Р°Р·, РїР»Р°РЅРёСЂРѕРІС‰РёРє Рё СѓРјРЅС‹Рµ СѓРІРµРґРѕРјР»РµРЅРёСЏ.
+            Все базовые функции: real-time защита, сканирование YARA/ClamAV, карантин, виджет на рабочий стол, авто-обновления баз, планировщик и умные уведомления.
           </div>
         </details>
 
         <details class="faq">
           <summary>
-            <span>РљР°Рє РїРѕР»СѓС‡РёС‚СЊ Premium РЅР° Р±РµС‚Р°-С‚РµСЃС‚Рµ?</span>
+            <span>Как получить Premium на бета-тесте?</span>
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            РќР° РІСЂРµРјСЏ Р±РµС‚Р°-С‚РµСЃС‚Р° v7.0.0 РІСЃРµ С‚Р°СЂРёС„С‹ Premium РІС‹РґР°СЋС‚СЃСЏ <span class="text-neon font-semibold">Р±РµСЃРїР»Р°С‚РЅРѕ</span> СѓС‡Р°СЃС‚РЅРёРєР°Рј. РќР°РїРёС€Рё РІ РїРѕРґРґРµСЂР¶РєСѓ (РєРЅРѕРїРєР° В«РќР°РїРёСЃР°С‚СЊ РІ РїРѕРґРґРµСЂР¶РєСѓВ» РІ Р±Р»РѕРєРµ В«РђРІС‚РѕСЂВ» РІС‹С€Рµ) вЂ” РєР»СЋС‡ РІС‹РґР°С‘С‚СЃСЏ РІСЂСѓС‡РЅСѓСЋ.
+            На время бета-теста v7.0.0 все тарифы Premium выдаются <span class="text-neon font-semibold">бесплатно</span> участникам. Напиши в поддержку (кнопка «Написать в поддержку» в блоке «Автор» выше) — ключ выдаётся вручную.
           </div>
         </details>
       </div>
@@ -748,32 +746,32 @@
             </div>
           </a>
           <p class="text-white/40 text-sm leading-relaxed">
-            Р›С‘РіРєРёР№ Р°РЅС‚РёРІРёСЂСѓСЃ СЃ РёРіСЂРѕРІС‹Рј Р±СѓСЃС‚РѕРј, РґРёР°РіРЅРѕСЃС‚РёРєРѕР№ Рё С‡РµСЃС‚РЅРѕР№ Р·Р°С‰РёС‚РѕР№. РЎРґРµР»Р°РЅРѕ СЃ РґСѓС€РѕР№ РґР»СЏ РіРµР№РјРµСЂРѕРІ.
+            Лёгкий антивирус с игровым бустом, диагностикой и честной защитой. Сделано с душой для геймеров.
           </p>
         </div>
 
         <div class="text-sm">
-          <div class="text-white/80 font-semibold mb-3">РќР°РІРёРіР°С†РёСЏ</div>
+          <div class="text-white/80 font-semibold mb-3">Навигация</div>
           <ul class="space-y-2 text-white/50">
-            <li><a href="#features" class="hover:text-neon transition">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</a></li>
+            <li><a href="#features" class="hover:text-neon transition">Возможности</a></li>
             <li><a href="#premium" class="hover:text-neon transition">Premium</a></li>
-            <li><a href="#author" class="hover:text-neon transition">РђРІС‚РѕСЂ</a></li>
+            <li><a href="#author" class="hover:text-neon transition">Автор</a></li>
             <li><a href="#faq" class="hover:text-neon transition">FAQ</a></li>
           </ul>
         </div>
 
         <div class="text-sm">
-          <div class="text-white/80 font-semibold mb-3">РЎРІСЏР·СЊ</div>
+          <div class="text-white/80 font-semibold mb-3">Связь</div>
           <ul class="space-y-2 text-white/50">
-            <li><a href="https://vk.ru/s_daniil9932_s" target="_blank" rel="noopener" class="hover:text-neon transition">Р’РљРѕРЅС‚Р°РєС‚Рµ</a></li>
+            <li><a href="https://vk.ru/s_daniil9932_s" target="_blank" rel="noopener" class="hover:text-neon transition">ВКонтакте</a></li>
             <li><a href="https://github.com/Fouse18/fouseguard-updates/releases/tag/v7.0.0" target="_blank" rel="noopener" class="hover:text-neon transition">GitHub</a></li>
-            <li><a href="https://vk.ru/fousetm" target="_blank" rel="noopener" class="hover:text-neon transition">РќР°РїРёСЃР°С‚СЊ РІ РїРѕРґРґРµСЂР¶РєСѓ</a></li>
+            <li><a href="https://vk.ru/fousetm" target="_blank" rel="noopener" class="hover:text-neon transition">Написать в поддержку</a></li>
           </ul>
         </div>
       </div>
 
       <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30 font-mono">
-        <div>В© <span id="year"></span> FouseGuard В· РњР°СЃС‚РµСЂСЃРєР°СЏ FouseTM</div>
+        <div>© <span id="year"></span> FouseGuard · Мастерская FouseTM</div>
         <div class="flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse"></span>
           v7.0.0 Beta
@@ -784,7 +782,7 @@
 
   <!-- ============ JS ============ -->
   <script>
-    // РњРѕР±РёР»СЊРЅРѕРµ РјРµРЅСЋ
+    // Мобильное меню
     const burger = document.getElementById('burger');
     const menu   = document.getElementById('mobileMenu');
     burger?.addEventListener('click', () => menu.classList.toggle('hidden'));
@@ -792,7 +790,7 @@
       a.addEventListener('click', () => menu.classList.add('hidden'))
     );
 
-    // Р“РѕРґ РІ С„СѓС‚РµСЂРµ
+    // Год в футере
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
