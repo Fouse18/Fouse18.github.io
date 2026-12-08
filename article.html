@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FouseGuard — обзор безопасного антивируса для геймеров</title>
+  <meta name="description" content="Почему FouseGuard — лучший выбор для геймеров. Защита без просадок FPS, мониторинг температур, YARA и ClamAV. Результаты VirusTotal и права администратора." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { neon: '#00e5ff', violet: '#b445ff', gold: '#e0b354' },
+          fontFamily: { sans: ['Manrope', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #05060f; color: #e6ecff; overflow-x: hidden; }
+    .bg-aurora::before {
+      content: ""; position: fixed; border-radius: 9999px; filter: blur(120px); z-index: -2; pointer-events: none;
+      width: 620px; height: 620px; top: -200px; left: -180px;
+      background: radial-gradient(circle, rgba(0,229,255,.25), transparent 70%);
+    }
+    .glass {
+      background: rgba(255,255,255,.03); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.08); border-radius: 1.25rem;
+    }
+    .gradient-text { background: linear-gradient(92deg, #00e5ff 0%, #7fd7ff 40%, #b445ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .neon-text { text-shadow: 0 0 10px rgba(0,229,255,.4); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.18); color: #dbe6ff; border-radius: 9999px; transition: all .2s ease; }
+    .btn-ghost:hover { border-color: rgba(0,229,255,.5); color: #fff; background: rgba(0,229,255,.08); }
+    .btn-neon { background: linear-gradient(120deg, #00e5ff, #4aa8ff 55%, #b445ff); color: #04070f; font-weight: 800; border-radius: 9999px; transition: transform .18s ease, box-shadow .25s ease; }
+    .btn-neon:hover { transform: translateY(-2px) scale(1.015); filter: brightness(1.08); }
+    .article-content h2 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+    .article-content p { font-size: 1.05rem; line-height: 1.8; color: rgba(230,236,255,0.7); margin-bottom: 1.2rem; }
+    .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: rgba(230,236,255,0.7); line-height: 1.7; }
+    .article-content li { margin-bottom: 0.5rem; }
+    .article-content strong { color: #fff; font-weight: 700; }
+    .article-content .neon { color: #00e5ff; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body class="bg-aurora font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-black/40 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 grid place-items-center rounded-xl bg-neon/10 border border-neon/40">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-neon" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="font-extrabold text-white text-lg">Fouse<span class="text-neon">Guard</span></div>
+      </a>
+      <a href="index.html" class="btn-ghost px-5 py-2.5 text-sm font-semibold">← На главную</a>
+    </div>
+  </header>
+  <main class="flex-1 py-12 sm:py-20 px-4">
+    <article class="max-w-3xl mx-auto glass p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-64 h-64 bg-violet/20 blur-3xl pointer-events-none rounded-full"></div>
+      <div class="mb-8 border-b border-white/10 pb-8 relative">
+        <div class="text-neon font-mono text-xs tracking-widest mb-3 uppercase">Статья · Блог</div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight"><span class="gradient-text neon-text">FouseGuard</span> — обзор безопасного антивируса для геймеров: защита без просадок FPS</h1>
+        <div class="mt-4 flex items-center gap-4 text-xs text-white/40 font-mono"><span>Автор: FouseTM</span><span>•</span><span>Обновлено: сегодня</span></div>
+      </div>
+      <div class="article-content relative">
+        <p>Для геймера антивирус — это всегда компромисс. С одной стороны, нужна защита от руткитов, стиллеров и майнеров, которые крадут аккаунты и ресурсы системы. С другой — любое сканирование не должно превращать 144 FPS в слайд-шоу, а обновления — стартовать посреди рейтингового матча. <strong>FouseGuard Pro</strong> решает эту дилемму: это антивирус и оптимизатор для Windows, созданный специально с учётом потребностей игроков.</p>
+        <h2>Почему именно FouseGuard для игрового ПК</h2>
+        <p>FouseGuard — это не просто сканер файлов, а комплексное решение, где защита сочетается с оптимизацией производительности. Проект разрабатывает независимый автор Даниил (FouseTM) в формате открытого бета-тестирования, и уже сейчас в нём реализованы функции, критически важные для геймеров:</p>
+        <ul>
+          <li><strong>Игровой режим и приоритизация процессов.</strong> FouseGuard умеет определять активные игры по заголовкам окон и путям к исполняемым файлам. В этот момент все тяжёлые задачи антивируса (полные сканирования, обновления баз) автоматически откладываются, а собственные процессы FouseGuard получают пониженный приоритет ввода-вывода (I/O), чтобы не «забивать» диск.</li>
+          <li><strong>Мониторинг железа в реальном времени.</strong> Благодаря интеграции с библиотекой LibreHardwareMonitor, FouseGuard отображает температуры CPU и GPU прямо в интерфейсе. Для владельцев процессоров AMD Ryzen это особенно важно: перегрев во время долгих сессий — частая причина троттлинга и падения кадров.</li>
+          <li><strong>Быстрый старт без лишнего мусора.</strong> Вся программа упакована в один EXE-файл с помощью PyInstaller. Никаких фоновых служб, которые висят в памяти годами, и сложных инсталляторов, меняющих настройки системы.</li>
+        </ul>
+        <h2>Техническая надёжность: как работает защита</h2>
+        <p>Безопасность FouseGuard строится на многослойном подходе, который сочетает проверенные технологии и собственные разработки. Это не «чёрная коробка»: каждый слой имеет понятную задачу и открытый стек.</p>
+        <ul>
+          <li><strong>Сигнатурный анализ на базе ClamAV.</strong> В ядро встроены открытые антивирусные базы ClamAV. Это даёт мгновенное распознавание миллионов известных угроз, от старых вирусов до свежих троянов.</li>
+          <li><strong>Поведенческий анализ через YARA.</strong> FouseGuard использует динамические YARA-правила из набора Neo23x0. В отличие от сигнатур, которые ищут точное совпадение, YARA ищет структурные шаблоны. Это позволяет обнаруживать модификации вредоносов и новые версии стиллеров, даже если их ещё нет в базах.</li>
+          <li><strong>Собственная эвристика <span class="neon">HEUR_V5b</span>.</strong> Для файлов, которые не попали ни в одну базу, используется эвристический движок HEUR_V5b. Он анализирует код на наличие подозрительных последовательностей (например, попыток внедрения в процесс игры или чтения памяти других приложений).</li>
+          <li><strong>Проверка цифровых подписей (Authenticode).</strong> Одна из главных болей геймеров — ложные срабатывания на репаки и неофициальные лаунчеры. FouseGuard проверяет валидность цифровых подписей. Если файл подписан доверенным центром (как установщики Steam, Opera или Chrome), он не будет помечен как подозрительный только из-за своего происхождения.</li>
+        </ul>
+        <h2>Доказательство безопасности: результаты VirusTotal</h2>
+        <p>Один из самых частых вопросов к независимым проектам: «А это вообще безопасно?». В случае с FouseGuard ответ подкреплён объективными данными.</p>
+        <p>Файл <span class="neon">FouseGuard.exe</span> (версия 7.0.0 Beta) был проверен на VirusTotal, и результаты говорят сами за себя: <strong>54 из 56 антивирусных движков признали файл полностью чистым.</strong> Среди них — топовые решения, такие как Microsoft Defender, Kaspersky, BitDefender, ESET, Avast и сам ClamAV (движок, который используется внутри FouseGuard).</p>
+        <p>Два срабатывания (Bkav Pro и WithSecure) относятся к категории эвристических предупреждений (PUA/CryptoMiner.Gen). Они вызваны особенностями сборки: FouseGuard написан на Python и упакован через PyInstaller, который при запуске распаковывает интерпретатор во временную папку. Для некоторых эвристических алгоритмов это поведение похоже на работу вредоносного дроппера. Это известный ложный положительный результат (False Positive) для Python-приложений, и команда проекта активно работает над его устранением через подачу заявок в лаборатории вендоров.</p>
+        <h2>Прозрачность и доверие</h2>
+        <p>FouseGuard — это проект с открытым подходом к разработке. Автор, Даниил (FouseTM), не скрывает, как устроена программа:</p>
+        <ul>
+          <li><strong>Криптографическая защита лицензий.</strong> Для проверки премиум-статуса используется современная схема Ed25519. Это означает, что лицензию невозможно подделать или сгенерировать без приватного ключа разработчика.</li>
+          <li><strong>Открытый бета-тест.</strong> Сейчас проект находится в стадии открытого бета-тестирования. Любой желающий может получить 30 дней Premium-функционала бесплатно в обмен на помощь в поиске багов и обратную связь.</li>
+          <li><strong>Публичный сайт и changelog.</strong> Все изменения, исправления и новые функции фиксируются в публичном журнале изменений. Если что-то ломается, это видно сразу, и исправления выходят оперативно.</li>
+        </ul>
+        <h2>Почему нужны права администратора</h2>
+        <p>Некоторые пользователи настороженно относятся к программам, запрашивающим права администратора. В случае с антивирусом это не прихоть разработчика, а техническая необходимость:</p>
+        <ul>
+          <li><strong>Доступ к защищённым папкам.</strong> Без прав администратора невозможно просканировать системные директории Windows, где чаще всего прячутся руткиты и вирусы.</li>
+          <li><strong>Чтение датчиков.</strong> Библиотеке LibreHardwareMonitor требуются привилегии для прямого доступа к регистрам сенсоров материнской платы и видеокарт. Без этого мониторинг температур был бы невозможен.</li>
+          <li><strong>Перехват угроз.</strong> Чтобы заблокировать вредоносную активность на уровне ядра или драйверов, антивирус должен иметь возможность взаимодействовать с системой на низком уровне.</li>
+        </ul>
+        <h2>Как начать пользоваться</h2>
+        <p>FouseGuard идеально подходит для установки вторым слоем защиты. Это значит, что вы можете оставить свой основной антивирус (например, Windows Defender или Kaspersky) и использовать FouseGuard как дополнительный щит и инструмент оптимизации.</p>
+        <ol class="list-decimal list-inside space-y-2 text-white/70 mb-6 leading-relaxed pl-2">
+          <li>Скачайте установщик только с официального сайта FouseGuard.</li>
+          <li>Перед запуском проверьте хэш файла или просканируйте его через VirusTotal — прозрачность здесь является частью философии безопасности.</li>
+          <li>Установите программу и предоставьте права администратора при запросе.</li>
+          <li>Активируйте 30-дневный пробный период Premium, чтобы получить доступ ко всем функциям оптимизации и расширенного сканирования.</li>
+        </ol>
+        <p><strong>FouseGuard — это выбор для тех, кто ценит не только защиту, но и производительность.</strong> Это инструмент, который защищает ваши игры и железо, не мешая самому главному — игровому процессу.</p>
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="https://github.com/Fouse18/fouseguard-updates/releases/tag/v7.0.0" target="_blank" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Скачать FouseGuard v7.0.0</a>
+          <a href="index.html" class="btn-ghost px-8 py-4 text-sm font-semibold">Вернуться на главную</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="border-t border-white/5 py-6 text-center text-xs text-white/30 font-mono mt-auto">© <span id="year"></span> FouseGuard · Мастерская FouseTM</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

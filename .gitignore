@@ -1,0 +1,8 @@
+build/
+dist/
+restored_from_quarantine/
+*.exe
+*.pkg
+*.dll
+*.py
+__pycache__/
