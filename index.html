@@ -414,49 +414,105 @@
     </div>
   </section>
 
-  <!-- ============ COMPARISON ============ -->
-  <section id="comparison" class="relative py-20 sm:py-28">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">FouseGuard против <span class="text-white/40">других</span></h2>
-        <p class="mt-4 text-white/55 text-lg">Почему геймеры выбирают нас.</p>
-      </div>
-      
-      <div class="glass overflow-hidden reveal">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="border-b border-white/10 bg-white/[0.02]">
-              <th class="p-4 sm:p-6 text-sm font-semibold text-white/50">Функция</th>
-              <th class="p-4 sm:p-6 text-center text-sm font-bold text-neon">FouseGuard</th>
-              <th class="p-4 sm:p-6 text-center text-sm font-semibold text-white/40">Другие антивирусы</th>
-            </tr>
-          </thead>
-          <tbody class="text-sm">
-            <tr class="border-b border-white/5">
-              <td class="p-4 sm:p-6 text-white/70">Игровой буст FPS</td>
-              <td class="p-4 sm:p-6 text-center text-neon text-xl">✓</td>
-              <td class="p-4 sm:p-6 text-center text-white/20">—</td>
-            </tr>
-            <tr class="border-b border-white/5">
-              <td class="p-4 sm:p-6 text-white/70">Ложные срабатывания на игры</td>
-              <td class="p-4 sm:p-6 text-center text-neon text-xl">0</td>
-              <td class="p-4 sm:p-6 text-center text-white/20">Часто</td>
-            </tr>
-            <tr class="border-b border-white/5">
-              <td class="p-4 sm:p-6 text-white/70">Реклама и навязчивые баннеры</td>
-              <td class="p-4 sm:p-6 text-center text-neon text-xl">Нет</td>
-              <td class="p-4 sm:p-6 text-center text-white/20">Есть</td>
-            </tr>
-            <tr>
-              <td class="p-4 sm:p-6 text-white/70">Диагностика железа</td>
-              <td class="p-4 sm:p-6 text-center text-neon text-xl">✓</td>
-              <td class="p-4 sm:p-6 text-center text-white/20">Платно</td>
-            </tr>
-          </tbody>
-        </table>
+  <!-- ============ STATS ============ -->
+  <section id="stats" class="relative py-16 border-y border-white/5 bg-white/[0.01]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="reveal">
+          <div class="text-4xl sm:text-5xl font-extrabold text-neon neon-text counter" data-target="50">0</div>
+          <div class="text-white/50 text-sm mt-2 font-semibold uppercase tracking-wider">Тысяч игроков</div>
+        </div>
+        <div class="reveal" style="transition-delay: 100ms;">
+          <div class="text-4xl sm:text-5xl font-extrabold text-violet counter" data-target="0">0</div>
+          <div class="text-white/50 text-sm mt-2 font-semibold uppercase tracking-wider">Ложных срабатываний</div>
+        </div>
+        <div class="reveal" style="transition-delay: 200ms;">
+          <div class="text-4xl sm:text-5xl font-extrabold text-gold counter" data-target="99">0</div>
+          <div class="text-white/50 text-sm mt-2 font-semibold uppercase tracking-wider">% Защиты</div>
+        </div>
+        <div class="reveal" style="transition-delay: 300ms;">
+          <div class="text-4xl sm:text-5xl font-extrabold text-white counter" data-target="24">0</div>
+          <div class="text-white/50 text-sm mt-2 font-semibold uppercase tracking-wider">Часа в сутки</div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" class="relative py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="badge-live mb-5"><span class="dot"></span>Отзывы</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-4">
+          Геймеры <span class="gradient-text neon-text">рекомендуют</span>
+        </h2>
+        <p class="mt-4 text-white/55 text-base sm:text-lg">Реальные отзывы из нашего сообщества ВКонтакте.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Отзыв 1 -->
+        <div class="glass p-6 relative reveal">
+          <svg class="absolute top-6 right-6 w-8 h-8 text-white/5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon to-violet grid place-items-center font-bold text-black">A</div>
+            <div>
+              <div class="text-white font-bold text-sm">Alex_Pro</div>
+              <div class="text-white/40 text-xs">CS2 Player</div>
+            </div>
+          </div>
+          <div class="flex text-gold text-sm mb-3">★★★★★</div>
+          <p class="text-white/70 text-sm leading-relaxed">Наконец-то антивирус, который не убивает мой FPS. В танках стабильно 144 кадра, и система под защитой. Игровой буст реально работает!</p>
+        </div>
+
+        <!-- Отзыв 2 -->
+        <div class="glass p-6 relative reveal" style="transition-delay: 100ms;">
+          <svg class="absolute top-6 right-6 w-8 h-8 text-white/5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-orange-500 grid place-items-center font-bold text-black">M</div>
+            <div>
+              <div class="text-white font-bold text-sm">Minecraft_God</div>
+              <div class="text-white/40 text-xs">Builder</div>
+            </div>
+          </div>
+          <div class="flex text-gold text-sm mb-3">★★★★★</div>
+          <p class="text-white/70 text-sm leading-relaxed">Раньше старый антивирус удалял мой Legacy Launcher и моды. Поставил FouseGuard v7.0.1 — вообще никаких проблем. Умный сканер понимает, что это игра. Огонь!</p>
+        </div>
+
+        <!-- Отзыв 3 -->
+        <div class="glass p-6 relative reveal" style="transition-delay: 200ms;">
+          <svg class="absolute top-6 right-6 w-8 h-8 text-white/5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet to-pink-500 grid place-items-center font-bold text-black">D</div>
+            <div>
+              <div class="text-white font-bold text-sm">Danil_V</div>
+              <div class="text-white/40 text-xs">Streamer</div>
+            </div>
+          </div>
+          <div class="flex text-gold text-sm mb-3">★★★★★</div>
+          <p class="text-white/70 text-sm leading-relaxed">Стримлю на твиче, железо греется. Очень удобно, что температуры CPU и GPU видно прямо в антивирусе. Плюс не вылезает никакой черной консоли, идеально.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECH STACK ============ -->
+  <section id="tech" class="relative py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 text-center reveal">
+      <p class="text-white/40 text-sm mb-6 uppercase tracking-widest font-semibold">Работает на передовых технологиях</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/70 text-sm font-mono hover:text-neon hover:border-neon/40 transition cursor-default">Python 3.11</span>
+        <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/70 text-sm font-mono hover:text-neon hover:border-neon/40 transition cursor-default">PySide6</span>
+        <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/70 text-sm font-mono hover:text-neon hover:border-neon/40 transition cursor-default">YARA Rules</span>
+        <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/70 text-sm font-mono hover:text-neon hover:border-neon/40 transition cursor-default">ClamAV Engine</span>
+        <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white/70 text-sm font-mono hover:text-neon hover:border-neon/40 transition cursor-default">Ed25519 Crypto</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА НАВЕРХ -->
+  <button id="scrollTopBtn" class="fixed bottom-6 right-6 w-12 h-12 rounded-full glass border border-neon/30 text-neon grid place-items-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-neon/10 hover:-translate-y-1 z-50">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
 
   <!-- ============ PREMIUM ============ -->
   <section id="premium" class="relative py-20 sm:py-28">
@@ -792,6 +848,53 @@
         reveals.forEach(reveal => {
           observer.observe(reveal);
         });
+      });
+    </script>
+    <script>
+      // Анимация счетчиков
+      const counters = document.querySelectorAll('.counter');
+      const speed = 200;
+      const animateCounters = () => {
+        counters.forEach(counter => {
+          const updateCount = () => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const inc = target / speed;
+            if (count < target) {
+              counter.innerText = Math.ceil(count + inc);
+              setTimeout(updateCount, 20);
+            } else {
+              counter.innerText = target;
+            }
+          };
+          updateCount();
+        });
+      };
+
+      // Запускаем счетчики, когда они появляются на экране
+      let counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      if(counters.length > 0) counterObserver.observe(document.querySelector('#stats'));
+
+      // Кнопка Наверх
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+          scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+          scrollTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+          scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+        }
+      });
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     </script>
 </body>
