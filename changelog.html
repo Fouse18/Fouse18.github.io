@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FouseGuard v7.0.1 — Масштабное обновление</title>
+  <meta name="description" content="Умнее. Тише. Безопаснее. Что нового в FouseGuard v7.0.1." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { neon: '#00e5ff', violet: '#b445ff', gold: '#e0b354' }, fontFamily: { sans: ['Manrope', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    body { background-color: #05060f; color: #e6ecff; overflow-x: hidden; }
+    .bg-aurora::before {
+      content: ""; position: fixed; border-radius: 9999px; filter: blur(120px); z-index: -2; pointer-events: none;
+      width: 620px; height: 620px; top: -200px; left: -180px; background: radial-gradient(circle, rgba(0,229,255,.25), transparent 70%);
+    }
+    .glass {
+      background: rgba(255,255,255,.03); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.08); border-radius: 1.25rem;
+    }
+    .gradient-text { background: linear-gradient(92deg, #00e5ff 0%, #7fd7ff 40%, #b445ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .neon-text { text-shadow: 0 0 10px rgba(0,229,255,.4); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.18); color: #dbe6ff; border-radius: 9999px; transition: all .2s ease; }
+    .btn-ghost:hover { border-color: rgba(0,229,255,.5); color: #fff; background: rgba(0,229,255,.08); }
+    .btn-neon { background: linear-gradient(120deg, #00e5ff, #4aa8ff 55%, #b445ff); color: #04070f; font-weight: 800; border-radius: 9999px; transition: transform .18s ease, box-shadow .25s ease; }
+    .btn-neon:hover { transform: translateY(-2px) scale(1.015); filter: brightness(1.08); }
+    .article-content p { font-size: 1.05rem; line-height: 1.8; color: rgba(230,236,255,0.7); margin-bottom: 1.2rem; }
+    .article-content li { margin-bottom: 0.75rem; color: rgba(230,236,255,0.7); line-height: 1.6; }
+    .article-content strong { color: #fff; font-weight: 700; }
+  </style>
+</head>
+<body class="bg-aurora font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-black/40 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 grid place-items-center rounded-xl bg-neon/10 border border-neon/40">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-neon" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="font-extrabold text-white text-lg">Fouse<span class="text-neon">Guard</span></div>
+      </a>
+      <a href="index.html" class="btn-ghost px-5 py-2.5 text-sm font-semibold">← На главную</a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-12 sm:py-20 px-4">
+    <article class="max-w-4xl mx-auto glass p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-64 h-64 bg-violet/20 blur-3xl pointer-events-none rounded-full"></div>
+      
+      <div class="mb-10 border-b border-white/10 pb-8 relative text-center">
+        <div class="inline-block text-neon font-mono text-xs tracking-widest mb-4 uppercase border border-neon/30 bg-neon/10 px-3 py-1 rounded-full">Обновление v7.0.1</div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+          🚀 Масштабное обновление.<br><span class="gradient-text neon-text">Умнее. Тише. Безопаснее.</span>
+        </h1>
+        <p class="mt-4 text-white/60 text-lg">Специальный релиз от главного разработчика — Даниила Деткина.</p>
+      </div>
+
+      <div class="article-content relative">
+        <p>Я, Даниил Деткин, лично проанализировал каждую жалобу из нашего сообщества и провел колоссальную, точечную работу над ошибками. Я полностью переосмыслил архитектуру антивируса, чтобы обеспечить максимальный комфорт и безопасность.</p>
+        <p class="text-xl font-bold text-white mb-8">Встречайте обновление, которое выводит FouseGuard на новый, профессиональный уровень!</p>
+
+        <!-- Что исправлено -->
+        <div class="glass p-6 mb-8 border-red-500/20 bg-red-500/5">
+          <h2 class="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            🔴 Что я исправил? (Анализ проблем)
+          </h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Ложные срабатывания на игры.</strong> Антивирус блокировал любимые игры и лаунчеры (например, Legacy Launcher) из-за отсутствия официальной цифровой подписи.</li>
+            <li><strong>Пугающие черные окна.</strong> При сканировании игрового режима на экране пользователя появлялась консоль PowerShell, что выглядело подозрительно.</li>
+            <li><strong>Мелкие недочеты интерфейса.</strong> Неочевидные названия кнопок и грубые элементы UI.</li>
+            <li><strong>Глупый фоновый мониторинг.</strong> ИИ-защита блокировала процессы игр, принимая античит или движок за скрытый майнер.</li>
+          </ul>
+        </div>
+
+        <!-- Что внедрено -->
+        <h2 class="text-2xl font-bold text-white mb-6 mt-12">🟢 Что я внедрил? (Инновации и решения)</h2>
+        <p>Я не просто «залатал дыры». Я внедрил интеллектуальную архитектуру, которая делает FouseGuard по-настоящему умным.</p>
+
+        <div class="space-y-6 mt-6">
+          <!-- Фича 1 -->
+          <div class="glass p-5 border-l-4 border-l-neon">
+            <h3 class="text-lg font-bold text-white mb-2">1. 🧠 Умный Контекстный Движок (Smart Context Engine)</h3>
+            <p class="text-sm text-white/70 mb-3">Я разработал и внедрил передовую систему эвристического анализа. Теперь антивирус не просто слепо смотрит на наличие подписи. Он анализирует контекст:</p>
+            <ul class="list-none space-y-2 text-sm text-white/60">
+              <li><strong class="text-neon">Сначала защита:</strong> Файл проверяется через базы YARA и ClamAV. Если это реальный вирус — он будет заблокирован.</li>
+              <li><strong class="text-neon">Потом логика:</strong> Если файл без подписи, но находится в игровой директории (Steam, Epic Games, Minecraft, Legacy Launcher) или рядом лежат игровые библиотеки (например, steam_api.dll) — система понимает: «Это игра. Не трогаем».</li>
+              <li><strong class="text-neon">Хирургическая точность:</strong> Вирус, замаскированный под игру в системной папке, будет пойман по анализу кода (ImpHash и энтропия), а честно скачанная пиратка — проигнорирована.</li>
+            </ul>
+          </div>
+
+          <!-- Фича 2 -->
+          <div class="glass p-5 border-l-4 border-l-gold">
+            <h3 class="text-lg font-bold text-white mb-2">2. 🤫 Бесшовная работа (Zero-Distraction)</h3>
+            <p class="text-sm text-white/70">Я полностью скрыл все фоновые процессы вызова PowerShell. Больше никаких выскакивающих черных окон. Сканирование и сбор данных теперь происходят абсолютно незаметно для глаз пользователя.</p>
+          </div>
+
+          <!-- Фича 3 -->
+          <div class="glass p-5 border-l-4 border-l-violet">
+            <h3 class="text-lg font-bold text-white mb-2">3. 🤖 Обновленный ИИ-Мониторинг (Демон)</h3>
+            <p class="text-sm text-white/70">Фоновый страж, которого я обучил, научился различать процессы по их пути. Теперь он проверяет источник запуска. Если процесс запущен из игровой папки — он безопасен. Если из временной папки — будет мгновенно обезврежен.</p>
+          </div>
+
+          <!-- Фича 4 -->
+          <div class="glass p-5 border-l-4 border-l-neon">
+            <h3 class="text-lg font-bold text-white mb-2">4. ✨ Премиальный интерфейс</h3>
+            <p class="text-sm text-white/70">Я лично переработал UI. Кнопки стали понятнее (например, функция добавления игры теперь называется логично, красиво и очевидно), а работа с приложением стала еще комфортнее.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-white/10">
+          <h2 class="text-2xl font-bold text-white mb-4">🛡️ Итог</h2>
+          <p><strong>FouseGuard v7.0.1</strong> — это симбиоз мощности корпоративных антивирусов и дружелюбия к геймерам, созданный благодаря моей экспертизе и упорству. Безопасность больше не будет мешать вашему удовольствию от игр.</p>
+          <p>Устанавливайте обновление, играйте без лагов и забудьте о ложных тревогах. Ваша безопасность и комфорт — мой главный приоритет.</p>
+          <p class="text-right mt-6 text-white/80 italic">С уважением, Даниил Деткин (Мастерская FouseTM) 🛡️</p>
+        </div>
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.1/FouseGuard_v7.1.exe" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Скачать v7.0.1
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="border-t border-white/5 py-6 text-center text-xs text-white/30 font-mono mt-auto">© <span id="year"></span> FouseGuard · Мастерская FouseTM</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
