@@ -414,6 +414,52 @@
     </div>
   </section>
 
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how-it-works" class="relative py-20 sm:py-28 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+          Как работает <span class="gradient-text neon-text">умная защита</span>
+        </h2>
+        <p class="mt-4 text-white/55 text-base sm:text-lg">
+          Мы не просто сканируем файлы. Мы анализируем контекст, чтобы не мешать вам играть.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Линия соединения -->
+        <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-neon/0 via-neon/50 to-violet/0"></div>
+
+        <!-- Шаг 1 -->
+        <div class="relative text-center reveal">
+          <div class="w-24 h-24 mx-auto bg-[#05060f] border border-neon/30 rounded-2xl grid place-items-center mb-6 relative z-10 shadow-[0_0_30px_rgba(0,229,255,0.15)]">
+            <span class="text-3xl font-extrabold text-neon">1</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-2">Сканирование</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Файл проверяется по базам <span class="text-neon font-mono text-xs">YARA</span> и <span class="text-neon font-mono text-xs">ClamAV</span>. Если это реальный вирус — он обезврежен.</p>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div class="relative text-center reveal" style="transition-delay: 100ms;">
+          <div class="w-24 h-24 mx-auto bg-[#05060f] border border-violet/30 rounded-2xl grid place-items-center mb-6 relative z-10 shadow-[0_0_30px_rgba(180,69,255,0.15)]">
+            <span class="text-3xl font-extrabold text-violet">2</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-2">Анализ контекста</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Если файл без подписи, система смотрит на его путь. Папка Steam, Epic Games или Minecraft? Значит, это игра. Не трогаем.</p>
+        </div>
+
+        <!-- Шаг 3 -->
+        <div class="relative text-center reveal" style="transition-delay: 200ms;">
+          <div class="w-24 h-24 mx-auto bg-[#05060f] border border-gold/30 rounded-2xl grid place-items-center mb-6 relative z-10 shadow-[0_0_30px_rgba(224,179,84,0.15)]">
+            <span class="text-3xl font-extrabold text-gold">3</span>
+          </div>
+          <h3 class="text-white font-bold text-xl mb-2">Защита 24/7</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Фоновый мониторинг следит за процессами. Но если процесс запущен из игровой папки, он не будет заблокирован.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ TRUST & PRINCIPLES ============ -->
   <section id="reviews" class="relative py-20 sm:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -493,6 +539,40 @@
   <button id="scrollTopBtn" class="fixed bottom-6 right-6 w-12 h-12 rounded-full glass border border-neon/30 text-neon grid place-items-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-neon/10 hover:-translate-y-1 z-50">
     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
   </button>
+
+  <!-- ============ ROADMAP ============ -->
+  <section id="roadmap" class="relative py-20 sm:py-28 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Планы <span class="text-neon">развития</span></h2>
+        <p class="mt-4 text-white/55 text-lg">Мы открыты. Вы видите, над чем мы работаем прямо сейчас.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass p-5 flex items-center gap-4 reveal border-l-4 border-l-green-500">
+          <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+          <div class="flex-1">
+            <h4 class="text-white font-bold">В работе (v7.0.2)</h4>
+            <p class="text-white/50 text-sm mt-1">Улучшение эвристического движка HEUR_V5b и оптимизация потребления RAM.</p>
+          </div>
+        </div>
+        <div class="glass p-5 flex items-center gap-4 reveal border-l-4 border-l-gold" style="transition-delay: 100ms;">
+          <div class="w-2 h-2 rounded-full bg-gold"></div>
+          <div class="flex-1">
+            <h4 class="text-white font-bold">В планах (Следующие версии)</h4>
+            <p class="text-white/50 text-sm mt-1">Добавление облачной проверки файлов и интеграция с Windows Defender.</p>
+          </div>
+        </div>
+        <div class="glass p-5 flex items-center gap-4 reveal border-l-4 border-l-white/20" style="transition-delay: 200ms;">
+          <div class="w-2 h-2 rounded-full bg-white/20"></div>
+          <div class="flex-1">
+            <h4 class="text-white font-bold">Когда-нибудь</h4>
+            <p class="text-white/50 text-sm mt-1">Порт на Linux и MacOS (если сообщество попросит!).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ PREMIUM ============ -->
   <section id="premium" class="relative py-20 sm:py-28">
@@ -845,6 +925,20 @@
       scrollTopBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    </script>
+    <script>
+      // Живой виджет GitHub
+      fetch('https://api.github.com/repos/Fouse18/fouseguard-updates/releases/latest')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('gh-version').textContent = data.tag_name || 'v7.0.1';
+          const date = new Date(data.published_at);
+          document.getElementById('gh-date').textContent = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
+        })
+        .catch(() => {
+          document.getElementById('gh-version').textContent = 'v7.0.1';
+          document.getElementById('gh-date').textContent = 'Недавно';
+        });
     </script>
 </body>
 </html>
