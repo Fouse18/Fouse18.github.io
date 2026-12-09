@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" />
+      <stop offset="100%" stop-color="#b445ff" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Щит -->
+  <path d="M50 10 L85 25 V55 C85 75 50 92 50 92 C50 92 15 75 15 55 V25 Z" fill="#05060f" stroke="url(#neonGrad)" stroke-width="4" filter="url(#glow)"/>
+  <!-- Буква F -->
+  <path d="M35 40 H65 V48 H45 V55 H60 V63 H45 V80 H35 Z" fill="url(#neonGrad)" />
+</svg>
