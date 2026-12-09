@@ -85,7 +85,7 @@
         </ul>
         <h2>Доказательство безопасности: результаты VirusTotal</h2>
         <p>Один из самых частых вопросов к независимым проектам: «А это вообще безопасно?». В случае с FouseGuard ответ подкреплён объективными данными.</p>
-        <p>Файл <span class="neon">FouseGuard.exe</span> (версия 7.0.0 Beta) был проверен на VirusTotal, и результаты говорят сами за себя: <strong>54 из 56 антивирусных движков признали файл полностью чистым.</strong> Среди них — топовые решения, такие как Microsoft Defender, Kaspersky, BitDefender, ESET, Avast и сам ClamAV (движок, который используется внутри FouseGuard).</p>
+        <p>Файл <span class="neon">FouseGuard.exe</span> (версия 7.0.1 Beta) был проверен на VirusTotal, и результаты говорят сами за себя: <strong>54 из 56 антивирусных движков признали файл полностью чистым.</strong> Среди них — топовые решения, такие как Microsoft Defender, Kaspersky, BitDefender, ESET, Avast и сам ClamAV (движок, который используется внутри FouseGuard).</p>
         <p>Два срабатывания (Bkav Pro и WithSecure) относятся к категории эвристических предупреждений (PUA/CryptoMiner.Gen). Они вызваны особенностями сборки: FouseGuard написан на Python и упакован через PyInstaller, который при запуске распаковывает интерпретатор во временную папку. Для некоторых эвристических алгоритмов это поведение похоже на работу вредоносного дроппера. Это известный ложный положительный результат (False Positive) для Python-приложений, и команда проекта активно работает над его устранением через подачу заявок в лаборатории вендоров.</p>
         <h2>Прозрачность и доверие</h2>
         <p>FouseGuard — это проект с открытым подходом к разработке. Автор, Даниил (FouseTM), не скрывает, как устроена программа:</p>
@@ -111,7 +111,7 @@
         </ol>
         <p><strong>FouseGuard — это выбор для тех, кто ценит не только защиту, но и производительность.</strong> Это инструмент, который защищает ваши игры и железо, не мешая самому главному — игровому процессу.</p>
         <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a href="https://github.com/Fouse18/fouseguard-updates/releases/tag/v7.0.0" target="_blank" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Скачать FouseGuard v7.0.0</a>
+          <a href="https://github.com/Fouse18/fouseguard-updates/releases/tag/v7.0.1" target="_blank" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Скачать FouseGuard v7.0.1</a>
           <a href="index.html" class="btn-ghost px-8 py-4 text-sm font-semibold">Вернуться на главную</a>
         </div>
       </div>
