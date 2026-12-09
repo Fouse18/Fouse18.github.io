@@ -145,7 +145,26 @@
       font-size: .925rem; line-height: 1.65;
     }
     details.faq .answer a { color: #00e5ff; text-decoration: underline; text-underline-offset: 2px; }
-  </style>
+      @keyframes scan {
+      0% { transform: translateY(-100%); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+    .scanner-line {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+      animation: scan 3s linear infinite;
+      filter: blur(1px);
+    }
+    .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    @media (max-width: 1024px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } }
+    .bento-item { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .bento-item:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(0,229,255,0.1); }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+</style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body class="bg-aurora font-sans antialiased relative">
@@ -336,10 +355,10 @@
       <div class="btn-ghost px-5 py-2 text-sm font-semibold group-hover:bg-neon group-hover:text-black transition-colors whitespace-nowrap">Читать патчноут</div>
     </a>
   </div>
-  <!-- ============ FEATURES + BASIC ============ -->
+  <!-- ============ BENTO GRID FEATURES ============ -->
   <section id="features" class="relative py-20 sm:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
         <span class="badge-live mb-5"><span class="dot"></span>почему FouseGuard</span>
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-4">
           Больше, чем <span class="gradient-text neon-text">антивирус</span>
@@ -349,145 +368,92 @@
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <article class="glass p-6 hover:-translate-y-1">
-          <div class="w-12 h-12 grid place-items-center rounded-xl bg-neon/10 border border-neon/30 mb-4">
-            <svg class="w-6 h-6 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" stroke-linejoin="round"/>
-              <path d="m8.5 12 2.5 2.5 4.5-4.5"/>
-            </svg>
+      <div class="bento-grid">
+        <!-- Большая карточка 1: YARA/ClamAV -->
+        <article class="bento-item glass p-6 col-span-2 reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 grid place-items-center rounded-xl bg-neon/10 border border-neon/30">
+              <svg class="w-6 h-6 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg>
+            </div>
+            <h3 class="text-white font-bold text-xl">Многослойное сканирование</h3>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Многослойное сканирование</h3>
-          <p class="text-white/55 text-sm leading-relaxed">
-            Сигнатуры <span class="text-neon font-mono text-xs">YARA</span> + движок <span class="text-neon font-mono text-xs">ClamAV</span>. Ловим то, что пропускают другие.
+          <p class="text-white/55 leading-relaxed">
+            Сигнатуры <span class="text-neon font-mono text-xs">YARA</span> + движок <span class="text-neon font-mono text-xs">ClamAV</span>. Ловим то, что пропускают другие. Глубокий анализ без ложных срабатываний.
           </p>
         </article>
 
-        <article class="glass p-6 hover:-translate-y-1">
-          <div class="w-12 h-12 grid place-items-center rounded-xl bg-violet/10 border border-violet/30 mb-4">
-            <svg class="w-6 h-6 text-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
-            </svg>
+        <!-- Маленькая карточка 1: FPS Boost -->
+        <article class="bento-item glass p-6 reveal">
+          <div class="w-10 h-10 grid place-items-center rounded-xl bg-violet/10 border border-violet/30 mb-3">
+            <svg class="w-5 h-5 text-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Честный Игровой Буст</h3>
-          <p class="text-white/55 text-sm leading-relaxed">
-            Отключаем фоновую нагрузку, освобождаем ресурсы — реальный прирост <span class="text-violet font-semibold">FPS</span> в играх.
-          </p>
+          <h3 class="text-white font-bold text-lg">Честный Игровой Буст</h3>
+          <p class="text-white/55 text-sm leading-relaxed mt-2">Реальный прирост <span class="text-violet font-semibold">FPS</span> за счет оптимизации.</p>
         </article>
 
-        <article class="glass p-6 hover:-translate-y-1">
-          <div class="w-12 h-12 grid place-items-center rounded-xl bg-gold/10 border border-gold/30 mb-4">
-            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 14.76V5a2 2 0 1 0-4 0v9.76a4 4 0 1 0 4 0Z"/>
-            </svg>
+        <!-- Маленькая карточка 2: Диагностика -->
+        <article class="bento-item glass p-6 reveal">
+          <div class="w-10 h-10 grid place-items-center rounded-xl bg-gold/10 border border-gold/30 mb-3">
+            <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V5a2 2 0 1 0-4 0v9.76a4 4 0 1 0 4 0Z"/></svg>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Диагностика системы</h3>
-          <p class="text-white/55 text-sm leading-relaxed">
-            Температуры CPU/GPU, загрузка, состояние дисков — всё в одном виджете, без сторонних утилит.
-          </p>
+          <h3 class="text-white font-bold text-lg">Диагностика</h3>
+          <p class="text-white/55 text-sm leading-relaxed mt-2">Температуры CPU/GPU в реальном времени.</p>
         </article>
 
-        <article class="glass p-6 hover:-translate-y-1">
-          <div class="w-12 h-12 grid place-items-center rounded-xl bg-neon/10 border border-neon/30 mb-4">
-            <svg class="w-6 h-6 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 21h8M12 17v4"/>
-              <path d="M7 4h10l-2 9H9L7 4Z"/>
-              <path d="M17 4h2a2 2 0 0 1 0 4h-1M7 4H5a2 2 0 0 0 0 4h1"/>
-            </svg>
+        <!-- Широкая карточка 2: Пантеон -->
+        <article class="bento-item glass p-6 col-span-2 reveal">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="w-10 h-10 grid place-items-center rounded-xl bg-neon/10 border border-neon/30">
+              <svg class="w-5 h-5 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4"/><path d="M7 4h10l-2 9H9L7 4Z"/><path d="M17 4h2a2 2 0 0 1 0 4h-1M7 4H5a2 2 0 0 0 0 4h1"/></svg>
+            </div>
+            <h3 class="text-white font-bold text-xl">Божественный Пантеон</h3>
           </div>
-          <h3 class="text-white font-bold text-lg mb-2">Божественный Пантеон</h3>
-          <p class="text-white/55 text-sm leading-relaxed">
-            Достижения и ачивки за защиту ПК. Прокачивай защиту — открывай титулы Пантеона.
-          </p>
+          <p class="text-white/55 text-sm leading-relaxed">Достижения и ачивки за защиту ПК. Прокачивай защиту — открывай титулы Пантеона.</p>
         </article>
       </div>
+    </div>
+  </section>
 
-      <div class="mt-24">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Всё это — <span class="text-neon">уже в бесплатной версии</span>
-          </h3>
-          <p class="mt-3 text-white/50 text-sm sm:text-base">
-            Базовый функционал доступен всем. Без рекламы и навязанных подписок.
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="glass p-5 flex gap-4 items-start">
-            <div class="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-white/5 border border-white/10">
-              <svg class="w-5 h-5 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-white font-semibold">Виджет на рабочий стол</h4>
-              <p class="text-white/45 text-sm mt-1">Статус защиты и нагрузка системы всегда на виду.</p>
-            </div>
-          </div>
-
-          <div class="glass p-5 flex gap-4 items-start">
-            <div class="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-white/5 border border-white/10">
-              <svg class="w-5 h-5 text-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
-                <path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-white font-semibold">Real-time защита</h4>
-              <p class="text-white/45 text-sm mt-1">Мониторинг файлов и процессов в реальном времени.</p>
-            </div>
-          </div>
-
-          <div class="glass p-5 flex gap-4 items-start">
-            <div class="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-white/5 border border-white/10">
-              <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12h6"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-white font-semibold">Карантин</h4>
-              <p class="text-white/45 text-sm mt-1">Опасные файлы изолированы — можно восстановить в любой момент.</p>
-            </div>
-          </div>
-
-          <div class="glass p-5 flex gap-4 items-start">
-            <div class="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-white/5 border border-white/10">
-              <svg class="w-5 h-5 text-neon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-white font-semibold">Авто-обновления баз</h4>
-              <p class="text-white/45 text-sm mt-1">Свежие сигнатуры угроз подтягиваются автоматически.</p>
-            </div>
-          </div>
-
-          <div class="glass p-5 flex gap-4 items-start">
-            <div class="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-white/5 border border-white/10">
-              <svg class="w-5 h-5 text-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-white font-semibold">Планировщик сканирования</h4>
-              <p class="text-white/45 text-sm mt-1">Проверка ПК по расписанию — например, ночью, когда ты спишь.</p>
-            </div>
-          </div>
-
-          <div class="glass p-5 flex gap-4 items-start">
-            <div class="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-white/5 border border-white/10">
-              <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-white font-semibold">Умные уведомления</h4>
-              <p class="text-white/45 text-sm mt-1">Ничего не пропустишь — но и спамить не будем.</p>
-            </div>
-          </div>
-        </div>
+  <!-- ============ COMPARISON ============ -->
+  <section id="comparison" class="relative py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">FouseGuard против <span class="text-white/40">других</span></h2>
+        <p class="mt-4 text-white/55 text-lg">Почему геймеры выбирают нас.</p>
+      </div>
+      
+      <div class="glass overflow-hidden reveal">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 bg-white/[0.02]">
+              <th class="p-4 sm:p-6 text-sm font-semibold text-white/50">Функция</th>
+              <th class="p-4 sm:p-6 text-center text-sm font-bold text-neon">FouseGuard</th>
+              <th class="p-4 sm:p-6 text-center text-sm font-semibold text-white/40">Другие антивирусы</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b border-white/5">
+              <td class="p-4 sm:p-6 text-white/70">Игровой буст FPS</td>
+              <td class="p-4 sm:p-6 text-center text-neon text-xl">✓</td>
+              <td class="p-4 sm:p-6 text-center text-white/20">—</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="p-4 sm:p-6 text-white/70">Ложные срабатывания на игры</td>
+              <td class="p-4 sm:p-6 text-center text-neon text-xl">0</td>
+              <td class="p-4 sm:p-6 text-center text-white/20">Часто</td>
+            </tr>
+            <tr class="border-b border-white/5">
+              <td class="p-4 sm:p-6 text-white/70">Реклама и навязчивые баннеры</td>
+              <td class="p-4 sm:p-6 text-center text-neon text-xl">Нет</td>
+              <td class="p-4 sm:p-6 text-center text-white/20">Есть</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:p-6 text-white/70">Диагностика железа</td>
+              <td class="p-4 sm:p-6 text-center text-neon text-xl">✓</td>
+              <td class="p-4 sm:p-6 text-center text-white/20">Платно</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -810,5 +776,23 @@
     // Год в футере
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+    <script>
+      // Анимация появления секций при скролле
+      document.addEventListener('DOMContentLoaded', () => {
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        
+        reveals.forEach(reveal => {
+          observer.observe(reveal);
+        });
+      });
+    </script>
 </body>
 </html>
