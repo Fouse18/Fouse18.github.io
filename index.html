@@ -352,7 +352,7 @@
           <div class="text-white/50 text-xs sm:text-sm">Архитектурный прорыв. Узнайте, что нового.</div>
         </div>
       </div>
-      <div class="btn-ghost px-5 py-2 text-sm font-semibold group-hover:bg-neon group-hover:text-black transition-colors whitespace-nowrap">Читать патчноут v7.0.2 v7.0.2</div>
+      <div class="btn-ghost px-5 py-2 text-sm font-semibold group-hover:bg-neon group-hover:text-black transition-colors whitespace-nowrap">Читать патчноут</div>
     </a>
   </div>
   <!-- ============ BENTO GRID FEATURES ============ -->
@@ -512,7 +512,7 @@
 
       <!-- Призыв оставить отзыв -->
       <div class="mt-12 text-center reveal" style="transition-delay: 300ms;">
-        <p class="text-white/50 text-sm mb-4">Проект находится в стадии бета-теста (v7.0.1). Мы только в начале пути.</p>
+        <p class="text-white/50 text-sm mb-4">Проект находится в стадии бета-теста (v7.0.2). Мы только в начале пути.</p>
         <a href="https://vk.com/fousetm" target="_blank" rel="noopener" class="btn-ghost inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974H1.4c-.666 0-1.207.333-1.207.934 0 .732.884 2.333 2.336 4.348 1.921 2.668 4.507 4.384 6.986 4.384z"/></svg>
           Оставить честный отзыв в нашем ВК
@@ -820,7 +820,7 @@
             <svg class="icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
           <div class="answer">
-            На время бета-теста v7.0.1 все тарифы Premium выдаются <span class="text-neon font-semibold">бесплатно</span> участникам. Напиши в поддержку (кнопка «Написать в поддержку» в блоке «Автор» выше) — ключ выдаётся вручную.
+            На время бета-теста v7.0.2 все тарифы Premium выдаются <span class="text-neon font-semibold">бесплатно</span> участникам. Напиши в поддержку (кнопка «Написать в поддержку» в блоке «Автор» выше) — ключ выдаётся вручную.
           </div>
         </details>
       </div>
@@ -940,12 +940,12 @@
       fetch('https://api.github.com/repos/Fouse18/fouseguard-updates/releases/latest')
         .then(response => response.json())
         .then(data => {
-          document.getElementById('gh-version').textContent = data.tag_name || 'v7.0.1';
+          document.getElementById('gh-version').textContent = data.tag_name || 'v7.0.2';
           const date = new Date(data.published_at);
           document.getElementById('gh-date').textContent = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
         })
         .catch(() => {
-          document.getElementById('gh-version').textContent = 'v7.0.1';
+          document.getElementById('gh-version').textContent = 'v7.0.2';
           document.getElementById('gh-date').textContent = 'Недавно';
         });
     </script>
