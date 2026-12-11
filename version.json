@@ -1,5 +1,5 @@
 {
-  "latest_version": "7.0.1",
-  "download_url": "https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.1/FouseGuard_v7.1.exe",
-  "changelog": "• Улучшен Игровой режим.\n• Умный сканер больше не ругается на пиратки.\n• Скрыто окно PowerShell."
+  "latest_version": "7.0.2",
+  "download_url": "https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.2/FouseGuard_v7.2.exe",
+  "changelog": "• Сканер Уязвимостей 2.0 (Живой лог).\n• Зачистка Франкенштейн-кода.\n• Аппаратная диагностика (WMI и Super I/O).\n• Улучшение HEUR_V5b.\n• Секретный модуль."
 }

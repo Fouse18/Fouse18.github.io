@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FouseGuard v7.0.1 — Масштабное обновление</title>
-  <meta name="description" content="Умнее. Тише. Безопаснее. Что нового в FouseGuard v7.0.1." />
+  <title>FouseGuard v7.0.2 Beta — Архитектурный прорыв</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +19,7 @@
       content: ""; position: fixed; border-radius: 9999px; filter: blur(120px); z-index: -2; pointer-events: none;
       width: 620px; height: 620px; top: -200px; left: -180px; background: radial-gradient(circle, rgba(0,229,255,.25), transparent 70%);
     }
-    .glass {
-      background: rgba(255,255,255,.03); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,.08); border-radius: 1.25rem;
-    }
+    .glass { background: rgba(255,255,255,.03); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.08); border-radius: 1.25rem; }
     .gradient-text { background: linear-gradient(92deg, #00e5ff 0%, #7fd7ff 40%, #b445ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .neon-text { text-shadow: 0 0 10px rgba(0,229,255,.4); }
     .btn-ghost { border: 1px solid rgba(255,255,255,.18); color: #dbe6ff; border-radius: 9999px; transition: all .2s ease; }
@@ -53,77 +49,83 @@
       <div class="absolute -top-32 -right-32 w-64 h-64 bg-violet/20 blur-3xl pointer-events-none rounded-full"></div>
       
       <div class="mb-10 border-b border-white/10 pb-8 relative text-center">
-        <div class="inline-block text-neon font-mono text-xs tracking-widest mb-4 uppercase border border-neon/30 bg-neon/10 px-3 py-1 rounded-full">Обновление v7.0.1</div>
+        <div class="inline-block text-neon font-mono text-xs tracking-widest mb-4 uppercase border border-neon/30 bg-neon/10 px-3 py-1 rounded-full">Обновление v7.0.2 Beta</div>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
-          🚀 Масштабное обновление.<br><span class="gradient-text neon-text">Умнее. Тише. Безопаснее.</span>
+          🚀 Архитектурный прорыв.<br><span class="gradient-text neon-text">Мы не стоим на месте.</span>
         </h1>
-        <p class="mt-4 text-white/60 text-lg">Специальный релиз от главного разработчика — Даниила Деткина.</p>
+        <p class="mt-4 text-white/60 text-lg">Привет, сообщество! На связи Даниил (FouseTM).</p>
       </div>
 
       <div class="article-content relative">
-        <p>Я, Даниил Деткин, лично проанализировал каждую жалобу из нашего сообщества и провел колоссальную, точечную работу над ошибками. Я полностью переосмыслил архитектуру антивируса, чтобы обеспечить максимальный комфорт и безопасность.</p>
-        <p class="text-xl font-bold text-white mb-8">Встречайте обновление, которое выводит FouseGuard на новый, профессиональный уровень!</p>
+        <p>В последнее время мы слышали много разного. Кто-то говорит, что инди-проекты не способны на серьезные вещи. Кто-то сомневается в нашей стабильности. Мы не будем спорить и что-то доказывать словами. Мы просто покажем вам код. Вернее, то, что за ним стоит.</p>
+        <p>Мы провели колоссальную работу над ядром антивируса. То, что вы видите на нашем сайте в разделе «Планы», — уже не планы, а реализованный код. И это только часть того, что мы сделали за последние недели.</p>
+        <p class="text-xl font-bold text-white mb-8">Встречайте: FouseGuard v7.0.2 Beta — обновление, которое меняет правила игры.</p>
 
-        <!-- Что исправлено -->
+        <!-- Сканер уязвимостей -->
         <div class="glass p-6 mb-8 border-red-500/20 bg-red-500/5">
           <h2 class="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            🔴 Что я исправил? (Анализ проблем)
+            🔥 1. Сканер Уязвимостей 2.0 (Полный редизайн)
           </h2>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Ложные срабатывания на игры.</strong> Антивирус блокировал любимые игры и лаунчеры (например, Legacy Launcher) из-за отсутствия официальной цифровой подписи.</li>
-            <li><strong>Пугающие черные окна.</strong> При сканировании игрового режима на экране пользователя появлялась консоль PowerShell, что выглядело подозрительно.</li>
-            <li><strong>Мелкие недочеты интерфейса.</strong> Неочевидные названия кнопок и грубые элементы UI.</li>
-            <li><strong>Глупый фоновый мониторинг.</strong> ИИ-защита блокировала процессы игр, принимая античит или движок за скрытый майнер.</li>
+            <li>Мы вырвали этот модуль из «каменного века». Теперь это не просто таблица, которая молча висит в фоне.</li>
+            <li><strong>Живой лог-экран:</strong> Вы видите каждый шаг работы winget в реальном времени. Больше никаких «зависаний» и догадок.</li>
+            <li><strong>Встроенная Справка (❓):</strong> Понятный интерфейс, объясняющий каждый уровень риска.</li>
+            <li><strong>Идеальная стабильность:</strong> Мы победили баги QThread. Теперь вы можете резко закрыть окно на середине сканирования — программа не вылетит.</li>
           </ul>
         </div>
 
-        <!-- Что внедрено -->
-        <h2 class="text-2xl font-bold text-white mb-6 mt-12">🟢 Что я внедрил? (Инновации и решения)</h2>
-        <p>Я не просто «залатал дыры». Я внедрил интеллектуальную архитектуру, которая делает FouseGuard по-настоящему умным.</p>
-
-        <div class="space-y-6 mt-6">
-          <!-- Фича 1 -->
-          <div class="glass p-5 border-l-4 border-l-neon">
-            <h3 class="text-lg font-bold text-white mb-2">1. 🧠 Умный Контекстный Движок (Smart Context Engine)</h3>
-            <p class="text-sm text-white/70 mb-3">Я разработал и внедрил передовую систему эвристического анализа. Теперь антивирус не просто слепо смотрит на наличие подписи. Он анализирует контекст:</p>
-            <ul class="list-none space-y-2 text-sm text-white/60">
-              <li><strong class="text-neon">Сначала защита:</strong> Файл проверяется через базы YARA и ClamAV. Если это реальный вирус — он будет заблокирован.</li>
-              <li><strong class="text-neon">Потом логика:</strong> Если файл без подписи, но находится в игровой директории (Steam, Epic Games, Minecraft, Legacy Launcher) или рядом лежат игровые библиотеки (например, steam_api.dll) — система понимает: «Это игра. Не трогаем».</li>
-              <li><strong class="text-neon">Хирургическая точность:</strong> Вирус, замаскированный под игру в системной папке, будет пойман по анализу кода (ImpHash и энтропия), а честно скачанная пиратка — проигнорирована.</li>
-            </ul>
-          </div>
-
-          <!-- Фича 2 -->
-          <div class="glass p-5 border-l-4 border-l-gold">
-            <h3 class="text-lg font-bold text-white mb-2">2. 🤫 Бесшовная работа (Zero-Distraction)</h3>
-            <p class="text-sm text-white/70">Я полностью скрыл все фоновые процессы вызова PowerShell. Больше никаких выскакивающих черных окон. Сканирование и сбор данных теперь происходят абсолютно незаметно для глаз пользователя.</p>
-          </div>
-
-          <!-- Фича 3 -->
-          <div class="glass p-5 border-l-4 border-l-violet">
-            <h3 class="text-lg font-bold text-white mb-2">3. 🤖 Обновленный ИИ-Мониторинг (Демон)</h3>
-            <p class="text-sm text-white/70">Фоновый страж, которого я обучил, научился различать процессы по их пути. Теперь он проверяет источник запуска. Если процесс запущен из игровой папки — он безопасен. Если из временной папки — будет мгновенно обезврежен.</p>
-          </div>
-
-          <!-- Фича 4 -->
-          <div class="glass p-5 border-l-4 border-l-neon">
-            <h3 class="text-lg font-bold text-white mb-2">4. ✨ Премиальный интерфейс</h3>
-            <p class="text-sm text-white/70">Я лично переработал UI. Кнопки стали понятнее (например, функция добавления игры теперь называется логично, красиво и очевидно), а работа с приложением стала еще комфортнее.</p>
-          </div>
+        <!-- Зачистка Франкенштейн-кода -->
+        <div class="glass p-6 mb-8 border-violet/20 bg-violet/5">
+          <h2 class="text-xl font-bold text-violet mb-4">🛡️ 2. Глубокая зачистка «Франкенштейн-кода»</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Мы убрали наследие прошлых версий, которое тормозило систему.</li>
+            <li><strong>Сетевой Радар восстановлен:</strong> Он больше не конфликтует с окном уязвимостей (баг был исправлен на уровне архитектуры).</li>
+            <li><strong>Карантин преображен:</strong> Починена кнопка «Очистить всё», исправлена кодировка (прощайте, кракозябры), интерфейс стал по-настоящему плавным.</li>
+            <li>Удалены мертвые дубликаты функций, которые незаметно засоряли оперативную память.</li>
+          </ul>
         </div>
 
-        <div class="mt-12 pt-8 border-t border-white/10">
-          <h2 class="text-2xl font-bold text-white mb-4">🛡️ Итог</h2>
-          <p><strong>FouseGuard v7.0.1</strong> — это симбиоз мощности корпоративных антивирусов и дружелюбия к геймерам, созданный благодаря моей экспертизе и упорству. Безопасность больше не будет мешать вашему удовольствию от игр.</p>
-          <p>Устанавливайте обновление, играйте без лагов и забудьте о ложных тревогах. Ваша безопасность и комфорт — мой главный приоритет.</p>
-          <p class="text-right mt-6 text-white/80 italic">С уважением, Даниил Деткин (Мастерская FouseTM) 🛡️</p>
+        <!-- Диагностика -->
+        <div class="glass p-6 mb-8 border-gold/20 bg-gold/5">
+          <h2 class="text-xl font-bold text-gold mb-4">💻 3. Аппаратная диагностика: Теперь на ЛЮБЫХ ПК</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Помните жалобы на пустые ячейки температуры на ноутбуках? Мы это исправили на корню.</li>
+            <li>Внедрен резервный движок считывания через WMI.</li>
+            <li>Включена поддержка материнских плат (Super I/O).</li>
+            <li>Теперь датчики работают даже там, где производители ноутбуков пытались их заблокировать. А если датчика физически нет — программа честно скажет об этом.</li>
+          </ul>
         </div>
+
+        <!-- HEUR_V5b -->
+        <div class="glass p-6 mb-8 border-neon/20 bg-neon/5">
+          <h2 class="text-xl font-bold text-neon mb-4">🧠 4. Улучшение HEUR_V5b и оптимизация RAM</h2>
+          <p class="text-sm text-white/60 mb-2"><em>(То, что на сайте указано как «В работе» — уже внедрено и работает).</em></p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Эвристика HEUR_V5b стала еще умнее. Меньше ложных срабатываний на игровые лаунчеры (Steam, Epic Games) и больше внимания к реальным угрозам.</li>
+            <li>Интеграция с Windows Defender и Облачная проверка — мы перевели эти модули из статуса «В планах» в статус «Внедрено». Они уже тестируются в закрытом режиме.</li>
+          </ul>
+        </div>
+
+        <!-- Секретный модуль -->
+        <div class="relative p-6 sm:p-8 rounded-2xl border border-gold/50 mb-8 overflow-hidden" style="background: linear-gradient(160deg, rgba(224,179,84,0.1), rgba(0,229,255,0.05) 60%, rgba(0,0,0,0) 100%); box-shadow: 0 0 40px rgba(224,179,84,0.15);">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gold/20 blur-3xl rounded-full"></div>
+          <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
+            <span class="text-gold">🕵️‍♂️</span> СЕКРЕТНЫЙ МОДУЛЬ. То, чего нет ни у кого.
+          </h2>
+          <p>Мы работаем над технологией, которая есть только у корпоративных решений за десятки тысяч долларов. В следующем крупном обновлении FouseGuard научится видеть то, что от вас прячут.</p>
+          <p>Стандартный Диспетчер задач и многие бесплатные антивирусы «слепы» к определенным угрозам. Мы нашли способ заглянуть за ширму. Скоро вы узнаете, как FouseGuard будет охотиться на «невидимок».</p>
+          <p class="text-gold font-mono text-sm mt-3">(Подсказка: это связано с процессами, которые умеют исчезать из системы). 😉</p>
+        </div>
+
+        <p>Мы не «нищий антивирус». Мы — команда, которая пишет код с нуля, вычищая каждую ошибку. FouseGuard создается для вас. Тестируйте v7.0.2 Beta, ломайте её, присылайте отчеты. И помните: мы слышим вас.</p>
+        
+        <p class="text-right mt-6 text-white/80 italic">С уважением, Даниил (FouseTM) и команда FouseGuard. 👑</p>
 
         <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a href="https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.1/FouseGuard_v7.1.exe" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold w-full sm:w-auto justify-center">
+          <a href="https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.2/FouseGuard_v7.2.exe" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold w-full sm:w-auto justify-center">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Скачать v7.0.1
+            Скачать v7.0.2 Beta
           </a>
         </div>
       </div>
