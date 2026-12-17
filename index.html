@@ -957,5 +957,53 @@
           document.getElementById('gh-date').textContent = 'Недавно';
         });
     </script>
+    <script>
+      // Честный счетчик скачиваний с GitHub API
+      (function() {
+        const counterEl = document.getElementById('download-counter');
+        if (!counterEl) return;
+
+        const REPO = 'Fouse18/fouseguard-updates';
+        const CACHE_KEY = 'fg_download_count';
+        const CACHE_TTL = 5 * 60 * 1000; // 5 минут
+
+        // Проверяем кэш
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const { count, timestamp } = JSON.parse(cached);
+          if (Date.now() - timestamp < CACHE_TTL) {
+            counterEl.textContent = count.toLocaleString('ru-RU');
+            return;
+          }
+        }
+
+        // Запрос к GitHub API
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
+          .then(response => {
+            if (!response.ok) throw new Error('API error');
+            return response.json();
+          })
+          .then(releases => {
+            let total = 0;
+            releases.forEach(release => {
+              if (release.assets) {
+                release.assets.forEach(asset => {
+                  // Считаем только .exe файлы
+                  if (asset.name.toLowerCase().endsWith('.exe')) {
+                    total += asset.download_count || 0;
+                  }
+                });
+              }
+            });
+            counterEl.textContent = total.toLocaleString('ru-RU');
+            // Сохраняем в кэш
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ count: total, timestamp: Date.now() }));
+          })
+          .catch(() => {
+            // Если не удалось — показываем прочерк, но не 0
+            counterEl.textContent = '—';
+          });
+      })();
+    </script>
 </body>
 </html>
