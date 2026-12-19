@@ -29,19 +29,70 @@
     .article-content p { font-size: 1.05rem; line-height: 1.8; color: rgba(230,236,255,0.7); margin-bottom: 1.2rem; }
     .article-content li { margin-bottom: 0.75rem; color: rgba(230,236,255,0.7); line-height: 1.6; }
     .article-content strong { color: #fff; font-weight: 700; }
-      /* Неоновый снегопад на фоне */
-    #snow-canvas {
+/* WINTER SCENE CSS START */
+    #winter-scene {
       position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    #snow-canvas {
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: -1;
-      opacity: 0.85;
+    }
+    .top-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      opacity: 0.62;
+      pointer-events: none;
+    }
+    .cyber-tree {
+      position: absolute;
+      right: -35px;
+      bottom: -25px;
+      width: min(560px, 56vw);
+      height: auto;
+      opacity: 0.78;
+      pointer-events: none;
+      filter: drop-shadow(0 0 38px rgba(0,229,255,0.22));
+    }
+    @keyframes xmas-twinkle {
+      0%, 100% { opacity: 0.35; filter: brightness(0.9); }
+      50% { opacity: 1; filter: brightness(1.5); }
+    }
+    @keyframes xmas-star-pulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    @keyframes xmas-sway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(3px); }
+    }
+    .bulb { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+    .bulb.d1 { animation-delay: 0.3s; }
+    .bulb.d2 { animation-delay: 0.6s; }
+    .bulb.d3 { animation-delay: 0.9s; }
+    .bulb.d4 { animation-delay: 1.2s; }
+    .bulb.d5 { animation-delay: 1.5s; }
+    .bulb.d6 { animation-delay: 1.8s; }
+    .xmas-star { animation: xmas-star-pulse 3s ease-in-out infinite; transform-origin: center; }
+    .xmas-sway { animation: xmas-sway 4s ease-in-out infinite; }
+    @media (max-width: 768px) {
+      .cyber-tree { width: 370px; right: -75px; bottom: -30px; opacity: 0.42; }
+      .top-garland { height: 68px; opacity: 0.45; }
     }
     @media (prefers-reduced-motion: reduce) {
       #snow-canvas { display: none; }
+      .bulb, .xmas-star, .xmas-sway { animation: none !important; }
     }
+/* WINTER SCENE CSS END */
 </style>
 </head>
 <body class="bg-aurora font-sans antialiased min-h-screen flex flex-col">
@@ -146,8 +197,177 @@
   </main>
   <footer class="border-t border-white/5 py-6 text-center text-xs text-white/30 font-mono mt-auto">© <span id="year"></span> FouseGuard · Мастерская FouseTM</footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <!-- ============ SNOWFALL ============ -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- ============ WINTER SCENE START ============ -->
+  <div id="winter-scene" aria-hidden="true">
+
+    <!-- Верхняя гирлянда -->
+    <svg class="top-garland" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="garlandLine" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.15"/>
+          <stop offset="50%" stop-color="#b445ff" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#e0b354" stop-opacity="0.15"/>
+        </linearGradient>
+        <filter id="garlandGlow" x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur stdDeviation="2.2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- Ветви/хвоя гирлянды -->
+      <path d="M-20,6 C240,92 480,88 720,42 C960,88 1200,92 1460,6" fill="none" stroke="rgba(0,229,255,0.22)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-20,6 C240,92 480,88 720,42 C960,88 1200,92 1460,6" fill="none" stroke="url(#garlandLine)" stroke-width="3" stroke-dasharray="8 10" filter="url(#garlandGlow)"/>
+      <path d="M-20,2 C240,86 480,82 720,36 C960,82 1200,86 1460,2" fill="none" stroke="rgba(224,179,84,0.22)" stroke-width="2" stroke-dasharray="3 14"/>
+
+      <!-- Лампочки и шары на верхней гирлянде -->
+      <g filter="url(#garlandGlow)">
+        <circle class="bulb d1" cx="120" cy="48" r="4.5" fill="#00e5ff"/>
+        <circle class="bulb d3" cx="240" cy="76" r="5" fill="#e0b354"/>
+        <circle class="bulb d5" cx="360" cy="84" r="4.5" fill="#b445ff"/>
+        <circle class="bulb d2" cx="480" cy="78" r="5" fill="#00e5ff"/>
+        <circle class="bulb d4" cx="600" cy="60" r="5.5" fill="#e0b354"/>
+        <circle class="bulb d6" cx="720" cy="42" r="6" fill="#00e5ff"/>
+        <circle class="bulb d1" cx="840" cy="60" r="5.5" fill="#b445ff"/>
+        <circle class="bulb d4" cx="960" cy="78" r="5" fill="#e0b354"/>
+        <circle class="bulb d2" cx="1080" cy="84" r="4.5" fill="#00e5ff"/>
+        <circle class="bulb d5" cx="1200" cy="76" r="5" fill="#b445ff"/>
+        <circle class="bulb d3" cx="1320" cy="48" r="4.5" fill="#e0b354"/>
+      </g>
+      <!-- Подвесные мини-шарики -->
+      <line x1="300" y1="80" x2="300" y2="96" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+      <circle class="bulb d2" cx="300" cy="100" r="4" fill="rgba(0,229,255,0.85)"/>
+      <line x1="720" y1="42" x2="720" y2="64" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+      <circle class="bulb d5" cx="720" cy="69" r="5" fill="rgba(224,179,84,0.9)"/>
+      <line x1="1140" y1="80" x2="1140" y2="96" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+      <circle class="bulb d1" cx="1140" cy="100" r="4" fill="rgba(180,69,255,0.85)"/>
+    </svg>
+
+    <!-- Неоновая ёлка и подарки -->
+    <svg class="cyber-tree" viewBox="0 0 620 610" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="treeTier" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+          <stop offset="55%" stop-color="#0a1636" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#05060f" stop-opacity="0.88"/>
+        </linearGradient>
+        <linearGradient id="treeNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00e5ff"/>
+          <stop offset="50%" stop-color="#b445ff"/>
+          <stop offset="100%" stop-color="#e0b354"/>
+        </linearGradient>
+        <radialGradient id="treeAura" cx="50%" cy="82%" r="50%">
+          <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.24"/>
+          <stop offset="55%" stop-color="#b445ff" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#05060f" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="treeGlow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Мягкое свечение вокруг ёлки -->
+      <ellipse cx="310" cy="470" rx="240" ry="130" fill="url(#treeAura)"/>
+
+      <!-- Голографическое основание -->
+      <ellipse cx="310" cy="532" rx="185" ry="22" fill="rgba(0,229,255,0.08)" stroke="rgba(0,229,255,0.35)" stroke-width="1.5"/>
+      <ellipse cx="310" cy="532" rx="130" ry="14" fill="rgba(180,69,255,0.08)"/>
+
+      <!-- Ствол -->
+      <rect x="292" y="455" width="36" height="76" rx="6" fill="#070b18" stroke="rgba(224,179,84,0.55)" stroke-width="2"/>
+
+      <!-- Ярусы ёлки -->
+      <g filter="url(#treeGlow)">
+        <polygon points="310,240 130,495 490,495" fill="url(#treeTier)" stroke="url(#treeNeon)" stroke-width="2.4"/>
+        <polygon points="310,150 170,380 450,380" fill="url(#treeTier)" stroke="url(#treeNeon)" stroke-width="2.2"/>
+        <polygon points="310,75 208,270 412,270" fill="url(#treeTier)" stroke="url(#treeNeon)" stroke-width="2"/>
+        <polygon points="310,18 245,165 375,165" fill="url(#treeTier)" stroke="url(#treeNeon)" stroke-width="1.8"/>
+      </g>
+
+      <!-- Внутренние неоновые ветви-шевроны -->
+      <g fill="none" stroke="rgba(0,229,255,0.38)" stroke-width="1.4" stroke-linecap="round">
+        <path d="M185,455 Q250,438 310,458 Q370,438 435,455"/>
+        <path d="M160,482 Q240,462 310,484 Q380,462 460,482"/>
+        <path d="M205,350 Q255,332 310,352 Q365,332 415,350"/>
+        <path d="M235,245 Q272,230 310,248 Q348,230 385,245"/>
+      </g>
+      <g fill="none" stroke="rgba(180,69,255,0.35)" stroke-width="1.3" stroke-linecap="round">
+        <path d="M215,405 Q260,390 310,408 Q360,390 405,405"/>
+        <path d="M240,300 Q275,286 310,302 Q345,286 380,300"/>
+      </g>
+
+      <!-- Спиральная гирлянда с лампочками на ёлке -->
+      <path d="M310,95 C375,130 235,170 310,205 C395,245 220,290 310,330 C415,375 195,420 310,462 C410,498 220,505 270,512"
+            fill="none" stroke="rgba(224,179,84,0.55)" stroke-width="2.2" stroke-dasharray="7 8" filter="url(#treeGlow)"/>
+
+      <!-- Лампочки на ёлке -->
+      <g filter="url(#treeGlow)">
+        <circle class="bulb d1" cx="345" cy="132" r="5" fill="#00e5ff"/>
+        <circle class="bulb d3" cx="280" cy="165" r="5" fill="#e0b354"/>
+        <circle class="bulb d5" cx="352" cy="220" r="5.5" fill="#b445ff"/>
+        <circle class="bulb d2" cx="255" cy="275" r="5" fill="#00e5ff"/>
+        <circle class="bulb d4" cx="370" cy="335" r="5.5" fill="#e0b354"/>
+        <circle class="bulb d6" cx="230" cy="395" r="5" fill="#b445ff"/>
+        <circle class="bulb d1" cx="395" cy="425" r="5.5" fill="#00e5ff"/>
+        <circle class="bulb d3" cx="205" cy="470" r="5" fill="#e0b354"/>
+        <circle class="bulb d5" cx="420" cy="475" r="5.5" fill="#b445ff"/>
+        <circle class="bulb d2" cx="310" cy="285" r="5" fill="#e0b354"/>
+        <circle class="bulb d4" cx="310" cy="442" r="5.5" fill="#00e5ff"/>
+      </g>
+
+      <!-- Висящие шарики на ветках -->
+      <g filter="url(#treeGlow)">
+        <line x1="250" y1="370" x2="250" y2="392" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+        <circle class="bulb d2" cx="250" cy="398" r="6" fill="rgba(0,229,255,0.85)"/>
+        <line x1="375" y1="360" x2="375" y2="382" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+        <circle class="bulb d4" cx="375" cy="388" r="6" fill="rgba(224,179,84,0.88)"/>
+        <line x1="285" y1="235" x2="285" y2="255" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+        <circle class="bulb d6" cx="285" cy="261" r="5" fill="rgba(180,69,255,0.88)"/>
+        <line x1="345" y1="230" x2="345" y2="250" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+        <circle class="bulb d1" cx="345" cy="256" r="5" fill="rgba(0,229,255,0.88)"/>
+      </g>
+
+      <!-- Звезда на макушке -->
+      <g class="xmas-star" filter="url(#treeGlow)">
+        <polygon points="310,2 322,30 352,30 328,48 338,78 310,58 282,78 292,48 268,30 298,30"
+                 fill="rgba(224,179,84,0.85)" stroke="#00e5ff" stroke-width="1.4"/>
+        <circle cx="310" cy="40" r="5" fill="#fff"/>
+      </g>
+
+      <!-- ПОДАРКИ ПОД ЁЛКОЙ -->
+      <g filter="url(#treeGlow)">
+        <!-- Подарок 1 (слева) -->
+        <rect x="150" y="488" width="86" height="58" rx="8" fill="rgba(10,16,36,0.82)" stroke="#e0b354" stroke-width="2"/>
+        <rect x="188" y="488" width="10" height="58" fill="rgba(224,179,84,0.65)"/>
+        <rect x="150" y="512" width="86" height="9" fill="rgba(224,179,84,0.55)"/>
+        <path d="M193,488 C178,470 165,474 174,488 C182,498 192,492 193,488 Z" fill="rgba(224,179,84,0.75)"/>
+        <path d="M193,488 C208,470 221,474 212,488 C204,498 194,492 193,488 Z" fill="rgba(224,179,84,0.75)"/>
+
+        <!-- Подарок 2 (по центру, самый большой) -->
+        <rect x="252" y="468" width="116" height="78" rx="10" fill="rgba(10,16,36,0.88)" stroke="#00e5ff" stroke-width="2.2"/>
+        <rect x="303" y="468" width="14" height="78" fill="rgba(0,229,255,0.65)"/>
+        <rect x="252" y="502" width="116" height="11" fill="rgba(0,229,255,0.55)"/>
+        <path d="M310,468 C290,444 272,450 284,468 C294,481 307,474 310,468 Z" fill="rgba(0,229,255,0.8)"/>
+        <path d="M310,468 C330,444 348,450 336,468 C326,481 313,474 310,468 Z" fill="rgba(0,229,255,0.8)"/>
+
+        <!-- Подарок 3 (справа) -->
+        <rect x="384" y="496" width="78" height="52" rx="8" fill="rgba(10,16,36,0.82)" stroke="#b445ff" stroke-width="2"/>
+        <rect x="418" y="496" width="10" height="52" fill="rgba(180,69,255,0.65)"/>
+        <rect x="384" y="518" width="78" height="8" fill="rgba(180,69,255,0.55)"/>
+        <path d="M423,496 C410,480 398,484 406,496 C413,505 421,500 423,496 Z" fill="rgba(180,69,255,0.8)"/>
+        <path d="M423,496 C436,480 448,484 440,496 C433,505 425,500 423,496 Z" fill="rgba(180,69,255,0.8)"/>
+      </g>
+    </svg>
+
+    <!-- Реалистичный многослойный снег -->
+    <canvas id="snow-canvas"></canvas>
+  </div>
+
   <script>
     (function() {
       const canvas = document.getElementById('snow-canvas');
@@ -157,29 +377,75 @@
       const ctx = canvas.getContext('2d');
       let width = 0, height = 0, dpr = 1;
       let flakes = [];
+      let sparkles = [];
       let rafId = null;
+      let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
 
-      function createFlakes() {
-        const count = Math.min(95, Math.max(28, Math.floor(window.innerWidth / 16)));
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+
+      function createParticles() {
+        const areaFactor = Math.min(1.6, Math.max(0.55, window.innerWidth / 1280));
+        const total = Math.min(170, Math.round(125 * areaFactor));
         flakes = [];
-        for (let i = 0; i < count; i++) {
-          const depth = Math.random();
-          const palette = Math.random();
-          let rgb = '230, 245, 255';
-          if (palette > 0.82) rgb = '0, 229, 255';
-          else if (palette > 0.68) rgb = '180, 69, 255';
+        sparkles = [];
+
+        for (let i = 0; i < total; i++) {
+          const layer = Math.random(); // 0 дальний -> 1 ближний
+          let r, alpha, speedY, blur, rgb;
+
+          if (layer < 0.58) {
+            // Дальние мелкие чёткие снежинки
+            r = rand(0.6, 1.4);
+            alpha = rand(0.35, 0.7);
+            speedY = rand(0.28, 0.65);
+            blur = 0;
+          } else if (layer < 0.88) {
+            // Средние снежинки
+            r = rand(1.5, 2.7);
+            alpha = rand(0.45, 0.82);
+            speedY = rand(0.65, 1.25);
+            blur = 0;
+          } else {
+            // Ближние крупные бокэ-снежинки (мягкие)
+            r = rand(3.2, 6.8);
+            alpha = rand(0.10, 0.24);
+            speedY = rand(1.25, 2.25);
+            blur = 1;
+          }
+
+          const pal = Math.random();
+          if (pal > 0.84) rgb = '0, 229, 255';
+          else if (pal > 0.70) rgb = '180, 69, 255';
+          else if (pal > 0.62) rgb = '224, 179, 84';
+          else rgb = '235, 246, 255';
 
           flakes.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: (0.7 + depth * 2.1),
-            speedY: 0.25 + depth * 0.95,
-            driftX: (Math.random() - 0.5) * 0.35,
-            swayAmp: 0.25 + Math.random() * 0.75,
-            swaySpeed: 0.006 + Math.random() * 0.012,
-            phase: Math.random() * Math.PI * 2,
-            alpha: 0.14 + depth * 0.48,
-            rgb: rgb
+            r: r,
+            alpha: alpha,
+            speedY: speedY,
+            driftX: rand(-0.25, 0.25),
+            swayAmp: rand(0.25, 1.25),
+            swaySpeed: rand(0.005, 0.016),
+            phase: rand(0, Math.PI * 2),
+            twinkle: rand(0.7, 1.0),
+            depth: layer,
+            blur: blur,
+            rgb: rgb,
+            isBokeh: blur === 1
+          });
+        }
+
+        // Редкие мерцающие звёздочки-искры
+        for (let i = 0; i < 14; i++) {
+          sparkles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: rand(1.2, 2.4),
+            phase: rand(0, Math.PI * 2),
+            speed: rand(0.0015, 0.0035),
+            alpha: rand(0.25, 0.6)
           });
         }
       }
@@ -193,29 +459,77 @@
         canvas.style.width = width + 'px';
         canvas.style.height = height + 'px';
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        createFlakes();
+        createParticles();
+      }
+
+      function drawFlake(f, t, wind) {
+        const px = f.x + mouseX * (6 + f.depth * 16);
+        const py = f.y + mouseY * (4 + f.depth * 10);
+
+        if (f.isBokeh) {
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, f.r);
+          grad.addColorStop(0, `rgba(${f.rgb}, ${(f.alpha * 1.4).toFixed(3)})`);
+          grad.addColorStop(0.65, `rgba(${f.rgb}, ${(f.alpha * 0.55).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${f.rgb}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const tw = 0.82 + 0.18 * Math.sin(t * f.twinkle + f.phase);
+          ctx.beginPath();
+          ctx.arc(px, py, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${f.rgb}, ${(f.alpha * tw).toFixed(3)})`;
+          ctx.fill();
+        }
       }
 
       function draw(t) {
         ctx.clearRect(0, 0, width, height);
 
+        // Плавный параллакс мыши
+        mouseX += (targetMouseX - mouseX) * 0.05;
+        mouseY += (targetMouseY - mouseY) * 0.05;
+
+        // Порывы ветра
+        const wind = Math.sin(t * 0.00032) * 0.75 + Math.sin(t * 0.00085) * 0.35;
+
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
           f.y += f.speedY;
-          f.x += f.driftX + Math.sin(t * f.swaySpeed + f.phase) * f.swayAmp;
+          f.x += f.driftX + wind * (0.35 + f.depth * 0.9) + Math.sin(t * f.swaySpeed + f.phase) * f.swayAmp;
 
-          if (f.y > height + 6) {
-            f.y = -6;
+          if (f.y > height + 10) {
+            f.y = -10;
             f.x = Math.random() * width;
           }
-          if (f.x < -8) f.x = width + 8;
-          if (f.x > width + 8) f.x = -8;
+          if (f.x < -14) f.x = width + 14;
+          if (f.x > width + 14) f.x = -14;
 
-          const twinkle = 0.82 + 0.18 * Math.sin(t * 0.002 + f.phase);
+          drawFlake(f, t, wind);
+        }
+
+        // Искры-звёздочки
+        for (let i = 0; i < sparkles.length; i++) {
+          const s = sparkles[i];
+          const pulse = 0.5 + 0.5 * Math.sin(t * s.speed * 4 + s.phase);
+          const a = s.alpha * pulse;
+          if (a <= 0.02) continue;
+
+          const sx = s.x + Math.sin(t * 0.0005 + s.phase) * 8 + mouseX * 10;
+          const sy = s.y + Math.cos(t * 0.0004 + s.phase) * 6 + mouseY * 6;
+
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.strokeStyle = `rgba(180, 240, 255, ${a.toFixed(3)})`;
+          ctx.lineWidth = 0.9;
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${f.rgb}, ${(f.alpha * twinkle).toFixed(3)})`;
-          ctx.fill();
+          ctx.moveTo(-s.r * 2.4, 0);
+          ctx.lineTo(s.r * 2.4, 0);
+          ctx.moveTo(0, -s.r * 2.4);
+          ctx.lineTo(0, s.r * 2.4);
+          ctx.stroke();
+          ctx.restore();
         }
 
         rafId = requestAnimationFrame(draw);
@@ -241,11 +555,17 @@
         resizeTimer = setTimeout(resize, 150);
       });
 
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / width - 0.5) * 1.2;
+        targetMouseY = (e.clientY / height - 0.5) * 1.2;
+      }, { passive: true });
+
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
         else start();
       });
     })();
   </script>
+  <!-- ============ WINTER SCENE END ============ -->
 </body>
 </html>
