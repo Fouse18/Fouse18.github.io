@@ -1991,5 +1991,34 @@
     })();
   </script>
   <!-- ============ WINTER SCENE END ============ -->
+<!-- EVO LIGHTBOX FIX -->
+<style>
+  #evo-lightbox { position: fixed; inset: 0; z-index: 999999; background: rgba(3,5,14,0.94); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 1rem; cursor: zoom-out; }
+  #evo-lightbox.open { display: flex !important; }
+  #evo-lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 1rem; border: 1px solid rgba(0,229,255,0.4); box-shadow: 0 0 60px rgba(0,229,255,0.3); }
+  #evo-lightbox-close { position: fixed; top: 18px; right: 22px; width: 42px; height: 42px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(10,16,36,0.9); color: #fff; font-size: 20px; cursor: pointer; z-index: 1000000; }
+</style>
+<div id="evo-lightbox" onclick="if(event.target.id!=='evo-lightbox-img')this.classList.remove('open')">
+  <button id="evo-lightbox-close" aria-label="Закрыть">✕</button>
+  <img id="evo-lightbox-img" src="" alt="Скриншот" />
+</div>
+<script>
+(function(){
+  var lb = document.getElementById('evo-lightbox');
+  var img = document.getElementById('evo-lightbox-img');
+  var closeBtn = document.getElementById('evo-lightbox-close');
+  if(closeBtn) closeBtn.onclick = function(e){ e.stopPropagation(); lb.classList.remove('open'); };
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+  document.querySelectorAll('.evo-img-wrap').forEach(function(wrap){
+    wrap.style.cursor = 'zoom-in';
+    wrap.onclick = function(e){
+      e.preventDefault(); e.stopPropagation();
+      var i = wrap.querySelector('img');
+      if(i && i.src){ img.src = i.src; lb.classList.add('open'); }
+    };
+  });
+})();
+</script>
+<!-- EVO LIGHTBOX FIX END -->
 </body>
 </html>
