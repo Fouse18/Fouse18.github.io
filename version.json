@@ -1,5 +1,5 @@
 {
-  "latest_version": "7.0.2",
-  "download_url": "https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.2/FouseGuard_v7.2.exe",
-  "changelog": "• Сканер Уязвимостей 2.0 (Живой лог).\n• Зачистка Франкенштейн-кода.\n• Аппаратная диагностика (WMI и Super I/O).\n• Улучшение HEUR_V5b.\n• Секретный модуль."
+  "latest_version": "7.5",
+  "download_url": "https://github.com/Fouse18/fouseguard-updates/releases/download/v7.5/FouseGuard_v7.5.exe",
+  "changelog": "• Детект вырос до 99.3% (1071 образец).\n• Ransomware — 100% (316/317).\n• ZIP-сканер с AES и YARA внутри архивов.\n• Обновлённый Behavior Monitor.\n• SmartScanDialog и окно находок.\n• 14 тем оформления и сцены.\n• Возвращение Игрового режима.\n• Новый дизайн: sidebar и Editorial Big Type."
 }

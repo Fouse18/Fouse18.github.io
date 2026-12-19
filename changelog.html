@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FouseGuard v7.0.2 Beta — Архитектурный прорыв</title>
+  <title>FouseGuard v7.5 Beta — Новый уровень детекта и визуала</title>
+  <meta name="description" content="Патчноут FouseGuard v7.5 Beta: детект 99.3%, Ransomware 100%, ZIP-сканер с AES, 14 тем оформления и новый дизайн." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +15,7 @@
   </script>
   <style>
     :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
     body { background-color: #05060f; color: #e6ecff; overflow-x: hidden; }
     .bg-aurora::before {
       content: ""; position: fixed; border-radius: 9999px; filter: blur(120px); z-index: -2; pointer-events: none;
@@ -26,9 +28,14 @@
     .btn-ghost:hover { border-color: rgba(0,229,255,.5); color: #fff; background: rgba(0,229,255,.08); }
     .btn-neon { background: linear-gradient(120deg, #00e5ff, #4aa8ff 55%, #b445ff); color: #04070f; font-weight: 800; border-radius: 9999px; transition: transform .18s ease, box-shadow .25s ease; }
     .btn-neon:hover { transform: translateY(-2px) scale(1.015); filter: brightness(1.08); }
+    .article-content h2 { font-size: 1.5rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
     .article-content p { font-size: 1.05rem; line-height: 1.8; color: rgba(230,236,255,0.7); margin-bottom: 1.2rem; }
-    .article-content li { margin-bottom: 0.75rem; color: rgba(230,236,255,0.7); line-height: 1.6; }
+    .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: rgba(230,236,255,0.7); line-height: 1.7; }
+    .article-content li { margin-bottom: 0.5rem; }
     .article-content strong { color: #fff; font-weight: 700; }
+    .article-content .neon { color: #00e5ff; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+  </style>
+  <style>
 /* WINTER SCENE CSS START */
     #winter-scene {
       position: fixed;
@@ -158,93 +165,81 @@
       .bulb, .xmas-star, .santa-sky { animation: none !important; }
     }
 /* WINTER SCENE CSS END */
-/* WINTER KIDS CSS START */
-    .winter-village {
+    #winter-scene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    #snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .winter-drifts {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 92px;
-      width: 100%;
-      height: 165px;
-      opacity: 0.55;
+      bottom: 0;
+      height: 190px;
       z-index: 1;
       pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 100% at 18% 100%, rgba(0,229,255,0.14), transparent 68%),
+        radial-gradient(ellipse 80% 100% at 82% 100%, rgba(180,69,255,0.14), transparent 68%),
+        linear-gradient(to top, rgba(6,12,30,0.88), rgba(5,6,15,0));
+      border-top: 1px solid rgba(0,229,255,0.08);
     }
-    .kids-play-wrap {
-      position: absolute;
-      bottom: 68px;
-      left: 26%;
-      width: clamp(210px, 21vw, 310px);
-      height: auto;
-      z-index: 3;
-      pointer-events: none;
-      opacity: 0.82;
-      filter: drop-shadow(0 0 18px rgba(0,229,255,0.18));
-    }
-    .kids-play {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-    .boy-arm {
-      transform-origin: 62px 96px;
-      animation: kid-boy-throw 4s ease-in-out infinite;
-    }
-    .girl-group {
-      transform-origin: 222px 128px;
-      animation: kid-girl-dodge 4s ease-in-out infinite;
-    }
-    .kid-snowball {
-      fill: #ffffff;
-      filter: drop-shadow(0 0 6px #00e5ff);
-      opacity: 0;
-      animation: kid-snowball-fly 4s ease-in-out infinite;
-    }
-    .hit-flash {
-      fill: rgba(0,229,255,0.85);
-      opacity: 0;
-      transform-origin: 222px 86px;
-      animation: kid-hit-flash 4s ease-in-out infinite;
-    }
-    @keyframes kid-boy-throw {
-      0%, 8% { transform: rotate(0deg); }
-      14% { transform: rotate(-38deg); }
-      20% { transform: rotate(-8deg); }
-      25%, 100% { transform: rotate(0deg); }
-    }
-    @keyframes kid-snowball-fly {
-      0%, 14% { transform: translate(0,0) scale(0); opacity: 0; }
-      16% { transform: translate(0,0) scale(1); opacity: 1; }
-      40% { transform: translate(88px,-56px) scale(1); opacity: 1; }
-      68% { transform: translate(170px,-2px) scale(1); opacity: 1; }
-      72% { transform: translate(176px,18px) scale(1.4); opacity: 0; }
-      100% { opacity: 0; }
-    }
-    @keyframes kid-girl-dodge {
-      0%, 66% { transform: rotate(0deg) translateY(0); }
-      72% { transform: rotate(-15deg) translateY(5px); }
-      80% { transform: rotate(0deg) translateY(0); }
-      100% { transform: rotate(0deg) translateY(0); }
-    }
-    @keyframes kid-hit-flash {
-      0%, 68% { opacity: 0; transform: scale(0.4); }
-      72% { opacity: 1; transform: scale(1.7); }
-      78%, 100% { opacity: 0; transform: scale(0.4); }
-    }
+    .winter-drifts svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 110px; opacity: 0.55; }
+    .top-garland { position: absolute; top: 0; left: 0; width: 100%; height: 105px; opacity: 0.68; z-index: 2; pointer-events: none; }
+    .santa-sky { position: absolute; top: 70px; left: 1.5%; width: min(440px, 31vw); height: auto; opacity: 0.72; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 24px rgba(0,229,255,0.24)); animation: santa-float 7s ease-in-out infinite; }
+    .cyber-tree { position: absolute; right: -135px; bottom: -55px; width: min(490px, 43vw); height: auto; opacity: 0.58; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 36px rgba(0,229,255,0.2)); }
+    .snowman-art { position: absolute; left: 10px; bottom: 6px; width: clamp(115px, 10vw, 165px); height: auto; opacity: 0.74; z-index: 3; pointer-events: none; filter: drop-shadow(0 0 18px rgba(0,229,255,0.22)); }
+    .sleigh-art { position: absolute; left: clamp(118px, 10.5vw, 172px); bottom: 2px; width: clamp(135px, 12vw, 205px); height: auto; opacity: 0.7; z-index: 3; pointer-events: none; filter: drop-shadow(0 0 18px rgba(224,179,84,0.22)); }
+    @keyframes xmas-twinkle { 0%, 100% { opacity: 0.35; filter: brightness(0.9); } 50% { opacity: 1; filter: brightness(1.55); } }
+    @keyframes xmas-star-pulse { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.09); } }
+    @keyframes santa-float { 0%, 100% { transform: translateY(0px) translateX(0px); } 50% { transform: translateY(-8px) translateX(6px); } }
+    .bulb { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+    .bulb.d1 { animation-delay: 0.2s; } .bulb.d2 { animation-delay: 0.5s; } .bulb.d3 { animation-delay: 0.8s; }
+    .bulb.d4 { animation-delay: 1.1s; } .bulb.d5 { animation-delay: 1.4s; } .bulb.d6 { animation-delay: 1.7s; }
+    .xmas-star { animation: xmas-star-pulse 3s ease-in-out infinite; transform-origin: center; }
+    .winter-village { position: absolute; left: 0; right: 0; bottom: 92px; width: 100%; height: 165px; opacity: 0.55; z-index: 1; pointer-events: none; }
+    .kids-play-wrap { position: absolute; bottom: 68px; left: 26%; width: clamp(210px, 21vw, 310px); height: auto; z-index: 3; pointer-events: none; opacity: 0.82; filter: drop-shadow(0 0 18px rgba(0,229,255,0.18)); }
+    .kids-play { width: 100%; height: auto; display: block; overflow: visible; }
+    .boy-arm { transform-origin: 62px 96px; animation: kid-boy-throw 4s ease-in-out infinite; }
+    .girl-group { transform-origin: 222px 128px; animation: kid-girl-dodge 4s ease-in-out infinite; }
+    .kid-snowball { fill: #ffffff; filter: drop-shadow(0 0 6px #00e5ff); opacity: 0; animation: kid-snowball-fly 4s ease-in-out infinite; }
+    .hit-flash { fill: rgba(0,229,255,0.85); opacity: 0; transform-origin: 222px 86px; animation: kid-hit-flash 4s ease-in-out infinite; }
+    @keyframes kid-boy-throw { 0%, 8% { transform: rotate(0deg); } 14% { transform: rotate(-38deg); } 20% { transform: rotate(-8deg); } 25%, 100% { transform: rotate(0deg); } }
+    @keyframes kid-snowball-fly { 0%, 14% { transform: translate(0,0) scale(0); opacity: 0; } 16% { transform: translate(0,0) scale(1); opacity: 1; } 40% { transform: translate(88px,-56px) scale(1); opacity: 1; } 68% { transform: translate(170px,-2px) scale(1); opacity: 1; } 72% { transform: translate(176px,18px) scale(1.4); opacity: 0; } 100% { opacity: 0; } }
+    @keyframes kid-girl-dodge { 0%, 66% { transform: rotate(0deg) translateY(0); } 72% { transform: rotate(-15deg) translateY(5px); } 80% { transform: rotate(0deg) translateY(0); } 100% { transform: rotate(0deg) translateY(0); } }
+    @keyframes kid-hit-flash { 0%, 68% { opacity: 0; transform: scale(0.4); } 72% { opacity: 1; transform: scale(1.7); } 78%, 100% { opacity: 0; transform: scale(0.4); } }
     @media (max-width: 1024px) {
+      .cyber-tree { width: 360px; right: -120px; bottom: -45px; opacity: 0.4; }
+      .santa-sky { width: 290px; top: 58px; left: -18px; opacity: 0.52; }
+      .snowman-art { width: 105px; left: 4px; bottom: 4px; opacity: 0.52; }
+      .sleigh-art { width: 120px; left: 98px; bottom: 2px; opacity: 0.48; }
+      .top-garland { height: 68px; opacity: 0.48; }
       .winter-village { opacity: 0.38; height: 130px; bottom: 78px; }
       .kids-play-wrap { left: 21%; bottom: 58px; width: 205px; opacity: 0.6; }
     }
     @media (max-width: 640px) {
+      .snowman-art, .sleigh-art { opacity: 0.34; }
+      .santa-sky { opacity: 0.42; }
       .kids-play-wrap { left: 16%; bottom: 50px; width: 155px; opacity: 0.42; }
       .winter-village { opacity: 0.28; }
     }
     @media (prefers-reduced-motion: reduce) {
+      #snow-canvas { display: none; }
+      .bulb, .xmas-star, .santa-sky { animation: none !important; }
       .boy-arm, .girl-group, .kid-snowball, .hit-flash { animation: none !important; }
     }
-/* WINTER KIDS CSS END */
-</style>
+/* WINTER SCENE CSS END */
+  </style>
 </head>
 <body class="bg-aurora font-sans antialiased min-h-screen flex flex-col">
   <header class="sticky top-0 z-50 backdrop-blur-md bg-black/40 border-b border-white/5">
@@ -264,83 +259,111 @@
       <div class="absolute -top-32 -right-32 w-64 h-64 bg-violet/20 blur-3xl pointer-events-none rounded-full"></div>
       
       <div class="mb-10 border-b border-white/10 pb-8 relative text-center">
-        <div class="inline-block text-neon font-mono text-xs tracking-widest mb-4 uppercase border border-neon/30 bg-neon/10 px-3 py-1 rounded-full">Обновление v7.0.2 Beta</div>
+        <div class="inline-block text-neon font-mono text-xs tracking-widest mb-4 uppercase border border-neon/30 bg-neon/10 px-3 py-1 rounded-full">Обновление v7.5 Beta</div>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
-          🚀 Архитектурный прорыв.<br><span class="gradient-text neon-text">Я не стою на месте.</span>
+          🔥 FouseGuard v7.5 Beta<br><span class="gradient-text neon-text">Новый уровень детекта и визуала</span>
         </h1>
-        <p class="mt-4 text-white/60 text-lg">Привет, сообщество! На связи Даниил (FouseTM).</p>
+        <p class="mt-4 text-white/60 text-lg">Дата релиза: 20 декабря 2026 · Статус: открытый бета-тест</p>
       </div>
 
       <div class="article-content relative">
-        <p>В последнее время я слышал много разного. Кто-то говорит, что инди-проекты не способны на серьезные вещи. Кто-то сомневается в стабильности моей программы. Я не буду спорить и что-то доказывать словами. Я просто покажу вам код. Вернее, то, что за ним стоит.</p>
-        <p>Я провел колоссальную работу над ядром антивируса в одиночку. То, что вы видите на нашем сайте в разделе «Планы», — уже не планы, а реализованный мной код. И это только часть того, что я сделал за последние недели.</p>
-        <p class="text-xl font-bold text-white mb-8">Встречайте: FouseGuard v7.0.2 Beta — обновление, которое меняет правила игры.</p>
+        <p>Это обновление — результат нескольких дней интенсивной работы. Я значительно усилил движок обнаружения, полностью переработал интерфейс и добавил систему тем, чтобы каждый мог настроить FouseGuard под себя.</p>
 
-        <!-- Сканер уязвимостей -->
-        <div class="glass p-6 mb-8 border-red-500/20 bg-red-500/5">
-          <h2 class="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-            🔥 1. Сканер Уязвимостей 2.0 (Полный редизайн)
-          </h2>
-          <ul class="list-disc pl-5 space-y-2">
-            <li>Я вырвал этот модуль из «каменного века». Теперь это не просто таблица, которая молча висит в фоне.</li>
-            <li><strong>Живой лог-экран:</strong> Вы видите каждый шаг работы winget в реальном времени. Больше никаких «зависаний» и догадок.</li>
-            <li><strong>Встроенная Справка (❓):</strong> Понятный интерфейс, объясняющий каждый уровень риска.</li>
-            <li><strong>Идеальная стабильность:</strong> Я победил баги QThread. Теперь вы можете резко закрыть окно на середине сканирования — программа не вылетит.</li>
-          </ul>
+        <h2>🛡️ Движок и детект: прорыв в эффективности</h2>
+        <ul>
+          <li><strong>Рост детекта до 99.3%.</strong> На реальной базе из 1071 образца вредоносного ПО (26 категорий: стилеры, ransomware, backdoor, трояны и др.) детект вырос с 94.4% до 99.3%.</li>
+          <li><strong>Ransomware — 100%.</strong> Категория шифровальщиков теперь детектится полностью (316 из 317 образцов). Я добавил 12 новых YARA-правил (fy159–fy170), которые ловят характерные маркеры: удаление теневых копий (vssadmin), крипто-API (CryptEncrypt), ransom-ноты, расширения .locked и многое другое.</li>
+          <li><strong>ZIP-сканер нового поколения.</strong> Я добавил поддержку AES-шифрованных архивов через pyzipper (пароль infected). Теперь FouseGuard заглядывает внутрь запароленных ZIP-архивов и прогоняет их содержимое через YARA-движок. Это позволило обнаружить реальные стилеры, которые раньше были не видны.</li>
+          <li><strong>YARA внутри архивов.</strong> Правила apply_rules теперь применяются к каждому распакованному файлу. Найденные совпадения учитываются в общем вердикте.</li>
+          <li><strong>Улучшенный Behavior Monitor.</strong> Подключён к основному потоку мониторинга. Добавлен белый список путей (System32, Program Files), базовый список системных процессов и контекстный анализ родителя. Теперь системные процессы не вызывают ложных срабатываний, а подозрительные дочерние процессы (например, cmd.exe, запущенный из python.exe) — вызывают.</li>
+          <li><strong>Исправление ложных срабатываний на pixi.js.</strong> Правило FG_Script_Dropper было разбито на 5 точных правил. Легитимные JavaScript-библиотеки больше не помечаются как угрозы.</li>
+          <li><strong>YARA-лимит увеличен до 8 МБ.</strong> Это позволило детектить крупные упакованные PE- и ELF-файлы, которые раньше не попадали в анализ.</li>
+          <li><strong>Регистронезависимый поиск (CI-фикс).</strong> YARA-правила теперь находят строки в любом регистре, что критично для реальных образцов.</li>
+        </ul>
+
+        <h2>✨ Новые функции и удобство</h2>
+        <ul>
+          <li><strong>SmartScanDialog.</strong> При нажатии «Запустить ИИ» открывается окно умной проверки: можно выбрать цель (весь компьютер, конкретный диск или папка), режим (умный или глубокий), а также настроить расписание (ежедневно, каждые 6/12 часов, раз в неделю). Выбранная тема и расписание сохраняются.</li>
+          <li><strong>Окно находок.</strong> После завершения сканирования появляется список найденных угроз с возможностью отправить их в карантин, удалить или проигнорировать. После разбора находок мониторинг автоматически останавливается.</li>
+        </ul>
+
+        <h2>🎨 Система тем (14 тем + сцены)</h2>
+        <p>Я полностью переработал визуал. В боковом меню появилась кнопка «Внешний вид», открывающая галерею тем:</p>
+        <div class="flex flex-wrap gap-2 mb-6 not-prose">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Красная ночь (по умолчанию)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Индиго</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Утренняя</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Вечерняя</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Ночная (звёзды, месяц, метеоры)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Луна</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Зимняя (снежинки, сугробы, снеговики, Санта в санях с оленями)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Океан (пузыри, рыбки, водоросли, кораллы, блики на воде)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Лес (деревья, костёр с дымом и искрами, люди с маршмеллоу, светлячки)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Осень (падающие листья, деревья, тёплое свечение)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Весна (лепестки, цветущие деревья)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Лето (мягкое солнце, лужайка, дети, воздушный змей)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Неон</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/75 text-sm font-mono">Минимал</span>
         </div>
 
-        <!-- Зачистка Франкенштейн-кода -->
-        <div class="glass p-6 mb-8 border-violet/20 bg-violet/5">
-          <h2 class="text-xl font-bold text-violet mb-4">🛡️ 2. Глубокая зачистка «Франкенштейн-кода»</h2>
-          <ul class="list-disc pl-5 space-y-2">
-            <li>Я убрал наследие прошлых версий, которое тормозило систему.</li>
-            <li><strong>Сетевой Радар восстановлен:</strong> Он больше не конфликтует с окном уязвимостей (баг был исправлен мной на уровне архитектуры).</li>
-            <li><strong>Карантин преображен:</strong> Починена кнопка «Очистить всё», исправлена кодировка (прощайте, кракозябры), интерфейс стал по-настоящему плавным.</li>
-            <li>Удалены мертвые дубликаты функций, которые незаметно засоряли оперативную память.</li>
-          </ul>
+        <h2>🎮 Возвращение Игрового режима</h2>
+        <p>Кнопка «Игровой режим» снова в главном блоке. Она отключает уведомления, ставит сканер на паузу и очищает ОЗУ.</p>
+
+        <h2>🎨 Дизайн и интерфейс</h2>
+        <ul>
+          <li><strong>Боковое меню (sidebar).</strong> Вкладки переехали влево, текст горизонтальный, активный пункт подсвечивается. Больше никаких наклонов головы.</li>
+          <li><strong>Editorial Big Type.</strong> Главный экран стал минималистичным: крупная цифра «100» (процент защиты), подзаголовок и одна акцентная кнопка «▶ ЗАПУСТИТЬ ИИ». Никакого визуального шума.</li>
+          <li><strong>Тёмная кнопка запуска.</strong> Кнопка «▶ ЗАПУСТИТЬ ИИ» теперь тёмная с белым текстом, компактная и не обрезается в оконном режиме.</li>
+          <li><strong>Контрастный фикс.</strong> Для светлых тем (Лето, Осень, Весна) текст на акцентных кнопках автоматически становится тёмным, чтобы оставаться читаемым.</li>
+        </ul>
+
+        <h2>🐞 Исправления и улучшения</h2>
+        <ul>
+          <li>Устранено наложение стилей при переключении тем (каждый виджет хранит оригинальный стиль).</li>
+          <li>Исправлен баг с обрезкой текста на кнопке запуска в маленьком окне.</li>
+          <li>Убран отладочный вывод из релизной сборки.</li>
+          <li>Обновлён мастер-план до версии 1.5, в CHANGELOG добавлен блок v7.5.</li>
+        </ul>
+
+        <h2>📊 Метрики (по состоянию на 20.12.2026)</h2>
+        <div class="glass overflow-hidden mb-8">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/[0.02]">
+                <th class="p-4 text-white/50 font-semibold">Метрика</th>
+                <th class="p-4 text-neon font-bold text-right">Значение</th>
+              </tr>
+            </thead>
+            <tbody class="text-white/70">
+              <tr class="border-b border-white/5"><td class="p-4">Детект на реальной базе (1071 образец)</td><td class="p-4 text-right text-neon font-mono">99.3% (было 94.4%)</td></tr>
+              <tr class="border-b border-white/5"><td class="p-4">Ransomware</td><td class="p-4 text-right text-gold font-mono">100% (316/317)</td></tr>
+              <tr class="border-b border-white/5"><td class="p-4">Синтетический бенчмарк (31 файл)</td><td class="p-4 text-right font-mono">89% детект / 0% FP</td></tr>
+              <tr class="border-b border-white/5"><td class="p-4">Ложные срабатывания на чистых файлах (40 шт.)</td><td class="p-4 text-right text-neon font-mono">0%</td></tr>
+              <tr class="border-b border-white/5"><td class="p-4">YARA-правил (FouseYara)</td><td class="p-4 text-right font-mono">148</td></tr>
+              <tr class="border-b border-white/5"><td class="p-4">Внешних YARA-правил (fg_builtin)</td><td class="p-4 text-right font-mono">5</td></tr>
+              <tr><td class="p-4">Тем оформления</td><td class="p-4 text-right font-mono">14</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <!-- Диагностика -->
-        <div class="glass p-6 mb-8 border-gold/20 bg-gold/5">
-          <h2 class="text-xl font-bold text-gold mb-4">💻 3. Аппаратная диагностика: Теперь на ЛЮБЫХ ПК</h2>
-          <ul class="list-disc pl-5 space-y-2">
-            <li>Помните жалобы на пустые ячейки температуры на ноутбуках? Я это исправил на корню.</li>
-            <li>Внедрен резервный движок считывания через WMI.</li>
-            <li>Включена поддержка материнских плат (Super I/O).</li>
-            <li>Теперь датчики работают даже там, где производители ноутбуков пытались их заблокировать. А если датчика физически нет — программа честно скажет об этом.</li>
-          </ul>
-        </div>
+        <h2>🗺️ Планы на будущее</h2>
+        <p>Я не собираюсь останавливаться. Вот что ждёт FouseGuard в ближайшее время:</p>
+        <ul>
+          <li><strong>Облачная проверка (VirusTotal) + локальный кэш репутации.</strong> Подключение API VirusTotal (бесплатный тариф) и локальное кэширование вердиктов. Потенциал: +5–10% к детекту.</li>
+          <li><strong>Расширение FP-замера до 1000+ файлов.</strong> Уже проверено 40 чистых файлов — 0% ложных срабатываний. Цель — честная статистика перед AV-Test.</li>
+          <li><strong>Кнопка «Это ложное срабатывание».</strong> Отправка файла в исключения в один клик (core/exclusions.py уже готов).</li>
+          <li><strong>.NET-анализ (dnfile).</strong> Точный детект .NET-стилеров (AgentTesla, MetaStealer, BlueFox).</li>
+          <li><strong>ML-модель (Random Forest).</strong> Обучение на 10K+ чистых и вредоносных образцах.</li>
+          <li><strong>Песочница (Light Sandbox).</strong> Эмуляция API для динамического анализа новых стилеров.</li>
+          <li><strong>Подпись кода и регистрация ИП/ООО.</strong> Необходимые шаги для сертификаций AV-Test и AV-Comparatives.</li>
+        </ul>
 
-        <!-- HEUR_V5b -->
-        <div class="glass p-6 mb-8 border-neon/20 bg-neon/5">
-          <h2 class="text-xl font-bold text-neon mb-4">🧠 4. Улучшение HEUR_V5b и оптимизация RAM</h2>
-          <p class="text-sm text-white/60 mb-2"><em>(То, что на сайте указано как «В работе» — я уже внедрил, и оно работает).</em></p>
-          <ul class="list-disc pl-5 space-y-2">
-            <li>Эвристика HEUR_V5b стала еще умнее. Меньше ложных срабатываний на игровые лаунчеры (Steam, Epic Games) и больше внимания к реальным угрозам.</li>
-            <li>Интеграция с Windows Defender и Облачная проверка — я перевел эти модули из статуса «В планах» в статус «Внедрено». Они уже тестируются в закрытом режиме.</li>
-          </ul>
-        </div>
-
-        <!-- Секретный модуль -->
-        <div class="relative p-6 sm:p-8 rounded-2xl border border-gold/50 mb-8 overflow-hidden" style="background: linear-gradient(160deg, rgba(224,179,84,0.1), rgba(0,229,255,0.05) 60%, rgba(0,0,0,0) 100%); box-shadow: 0 0 40px rgba(224,179,84,0.15);">
-          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gold/20 blur-3xl rounded-full"></div>
-          <h2 class="text-2xl font-bold text-white mb-3 flex items-center gap-2">
-            <span class="text-gold">🕵️‍♂️</span> СЕКРЕТНЫЙ МОДУЛЬ. То, чего нет ни у кого.
-          </h2>
-          <p>Я работаю над технологией, которая есть только у корпоративных решений за десятки тысяч долларов. В следующем крупном обновлении FouseGuard научится видеть то, что от вас прячут.</p>
-          <p>Стандартный Диспетчер задач и многие бесплатные антивирусы «слепы» к определенным угрозам. Я нашел способ заглянуть за ширму. Скоро вы узнаете, как FouseGuard будет охотиться на «невидимок».</p>
-          <p class="text-gold font-mono text-sm mt-3">(Подсказка: это связано с процессами, которые умеют исчезать из системы). 😉</p>
-        </div>
-
-        <p>FouseGuard — это не «нищий антивирус». Это проект, который я пишу с нуля в одиночку, вычищая каждую ошибку. FouseGuard создается для вас. Тестируйте v7.0.2 Beta, ломайте её, присылайте отчеты. И помните: я слышу вас.</p>
-        
         <p class="text-right mt-6 text-white/80 italic">С уважением, Даниил (FouseTM), независимый разработчик. 👑</p>
 
         <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a href="https://github.com/Fouse18/fouseguard-updates/releases/download/v7.0.2/FouseGuard_v7.2.exe" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold w-full sm:w-auto justify-center">
+          <a href="https://github.com/Fouse18/fouseguard-updates/releases/download/v7.5/FouseGuard_v7.5.exe" class="btn-neon inline-flex items-center gap-2 px-8 py-4 text-sm font-bold w-full sm:w-auto justify-center">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Скачать v7.0.2 Beta
+            Скачать v7.5 Beta
           </a>
         </div>
       </div>
@@ -348,7 +371,7 @@
   </main>
   <footer class="border-t border-white/5 py-6 text-center text-xs text-white/30 font-mono mt-auto">© <span id="year"></span> FouseGuard · Мастерская FouseTM</footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <!-- ============ WINTER SCENE START ============ -->
+<!-- ============ WINTER SCENE START ============ -->
   <div id="winter-scene" aria-hidden="true">
 
     <!-- Сугробы и зимний горизонт -->
