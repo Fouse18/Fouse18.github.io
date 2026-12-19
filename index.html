@@ -379,6 +379,65 @@
       .boy-arm, .girl-group, .kid-snowball, .hit-flash { animation: none !important; }
     }
 /* WINTER KIDS CSS END */
+/* EVOLUTION CSS START */
+    .evo-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.35);
+      cursor: zoom-in;
+      transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+    .evo-img-wrap:hover {
+      border-color: rgba(0,229,255,0.45);
+      box-shadow: 0 0 26px rgba(0,229,255,0.18);
+      transform: translateY(-2px);
+    }
+    .evo-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .evo-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+    #evo-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3,5,14,0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      cursor: zoom-out;
+    }
+    #evo-lightbox.open { display: flex; }
+    #evo-lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 1rem;
+      border: 1px solid rgba(0,229,255,0.35);
+      box-shadow: 0 0 60px rgba(0,229,255,0.25);
+    }
+    #evo-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(10,16,36,0.8);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+/* EVOLUTION CSS END */
 </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -783,6 +842,78 @@
   <button id="scrollTopBtn" class="fixed bottom-6 right-6 w-12 h-12 rounded-full glass border border-neon/30 text-neon grid place-items-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-neon/10 hover:-translate-y-1 z-50">
     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
   </button>
+
+  <!-- ============ EVOLUTION / BEFORE & AFTER ============ -->
+  <section id="evolution" class="relative py-20 sm:py-28 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="badge-live mb-5"><span class="dot"></span>Эволюция проекта</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-4">
+          До и <span class="gradient-text neon-text">После</span>
+        </h2>
+        <p class="mt-4 text-white/55 text-base sm:text-lg">
+          Я не скрываю историю FouseGuard. Вот каким был антивирус в самом начале и каким он стал в v7.5 Beta — результат сотен часов работы в одиночку.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Ранняя версия -->
+        <div class="glass p-5 sm:p-6 reveal border border-white/10">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="text-[11px] font-mono tracking-widest uppercase text-gold font-bold">Начало пути</div>
+              <h3 class="text-xl font-extrabold text-white mt-0.5">FouseGuard PRO (ранняя версия)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-gold/15 border border-gold/30 text-gold">v1–v7.0.0</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="evo-img-wrap aspect-video" onclick="openEvoLightbox('screenshots/before-1.png')">
+              <img src="screenshots/before-1.png" alt="FouseGuard ранняя версия — карантин" loading="lazy" onerror="this.style.opacity=0.25" />
+            </div>
+            <div class="evo-img-wrap aspect-video" onclick="openEvoLightbox('screenshots/before-2.png')">
+              <img src="screenshots/before-2.png" alt="FouseGuard PRO — консольный интерфейс" loading="lazy" onerror="this.style.opacity=0.25" />
+            </div>
+          </div>
+          <p class="text-white/55 text-sm leading-relaxed">
+            Тёмный прототип с логами в реальном времени, базовым карантином и командной строкой. Именно с него начинался движок детекта и первые правила YARA.
+          </p>
+        </div>
+
+        <!-- v7.5 Beta -->
+        <div class="glass p-5 sm:p-6 reveal border border-neon/35 shadow-[0_0_35px_rgba(0,229,255,0.12)]">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="text-[11px] font-mono tracking-widest uppercase text-neon font-bold">Сейчас</div>
+              <h3 class="text-xl font-extrabold text-white mt-0.5">FouseGuard v7.5 Beta</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono bg-neon/15 border border-neon/35 text-neon">v7.5 Beta</span>
+          </div>
+          <div class="evo-img-wrap aspect-video mb-3" onclick="openEvoLightbox('screenshots/after-1.png')">
+            <img src="screenshots/after-1.png" alt="FouseGuard v7.5 Beta — главный экран" loading="lazy" onerror="this.style.opacity=0.25" />
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="evo-img-wrap aspect-video" onclick="openEvoLightbox('screenshots/after-2.png')">
+              <img src="screenshots/after-2.png" alt="FouseGuard v7.5 — инструменты и Premium зона" loading="lazy" onerror="this.style.opacity=0.25" />
+            </div>
+            <div class="evo-img-wrap aspect-video" onclick="openEvoLightbox('screenshots/after-3.png')">
+              <img src="screenshots/after-3.png" alt="FouseGuard v7.5 — выбор темы оформления" loading="lazy" onerror="this.style.opacity=0.25" />
+            </div>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed">
+            Полностью новый интерфейс: боковое меню, Editorial Big Type с крупной цифрой защиты, плитки бесплатных и Premium-инструментов, а также <strong class="text-white">14 тем оформления</strong> со сценами.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-white/35 text-xs mt-6 font-mono">Нажми на любой скриншот, чтобы открыть его в полном размере</p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="evo-lightbox" onclick="closeEvoLightbox(event)">
+    <button id="evo-lightbox-close" onclick="closeEvoLightbox(event)" aria-label="Закрыть">✕</button>
+    <img id="evo-lightbox-img" src="" alt="Увеличенный скриншот FouseGuard" />
+  </div>
 
   <!-- ============ ROADMAP ============ -->
   <section id="roadmap" class="relative py-20 sm:py-28 border-t border-white/5">
