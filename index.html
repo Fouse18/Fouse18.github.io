@@ -1829,14 +1829,36 @@
     left: 50%; bottom: -8px; transform: translateX(-50%);
     border: 8px solid transparent; border-top-color: rgba(10,16,36,0.86);
   }
-  #bubble-santa { top: 36px; left: calc(1.5% + min(440px, 31vw) * 0.36); border-color: rgba(255,77,109,0.5); }
-  #bubble-snowman { left: 12px; bottom: calc(12px + clamp(115px, 10vw, 165px) * 1.18); border-color: rgba(0,229,255,0.5); }
-  #bubble-kids { left: 26%; bottom: calc(70px + clamp(210px, 21vw, 310px) * 0.66); border-color: rgba(224,179,84,0.5); }
-  @media (max-width: 1024px) { #bubble-santa { top: 95px; left: 8px; max-width: 190px; } }
+
+  /* Дед Мороз — опущен ниже, к саням */
+  #bubble-santa {
+    top: 190px;
+    left: calc(1.5% + min(440px, 31vw) * 0.45);
+    border-color: rgba(255,77,109,0.5);
+  }
+
+  /* Снеговик — над головой */
+  #bubble-snowman {
+    left: 14px;
+    bottom: calc(10px + clamp(115px, 10vw, 165px) * 1.15);
+    border-color: rgba(0,229,255,0.5);
+  }
+
+  /* Дети — ближе к самим детям, ниже */
+  #bubble-kids {
+    left: 19%;
+    bottom: calc(55px + clamp(210px, 21vw, 310px) * 0.55);
+    max-width: 240px;
+    border-color: rgba(224,179,84,0.5);
+  }
+
+  @media (max-width: 1024px) {
+    #bubble-santa { top: 165px; left: 8px; max-width: 190px; }
+  }
   @media (max-width: 768px) {
-    #bubble-santa { top: 88px; left: 16px; max-width: 170px; font-size: 11px; }
+    #bubble-santa { top: 140px; left: 16px; max-width: 170px; font-size: 11px; }
     #bubble-snowman { left: 6px; bottom: calc(8px + 105px * 1.12); max-width: 165px; font-size: 11px; }
-    #bubble-kids { left: 14%; bottom: calc(52px + 155px * 0.62); max-width: 160px; font-size: 11px; }
+    #bubble-kids { left: 14%; bottom: calc(45px + 155px * 0.52); max-width: 160px; font-size: 11px; }
   }
 </style>
 
@@ -1853,14 +1875,12 @@
   };
   if (!bubbles.santa) return;
 
-  var D = 10000;
+  var D = 15000;
   var queue = [
-    // Дед Мороз
     { s:'santa',   d:D, t:'С Наступающим, дружище! Пусть в 2027-м твой FPS будет 1000, диск — чистый, а вирусы — только в теории! 🎄' },
     { s:'santa',   d:D, t:'Дедушка Мороз проверил твой ПК: 99.7% детект, 0.30% ложных. Подарков не будет — ты и так хорош!' },
     { s:'santa',   d:D, t:'Я заглянул в мешок — там 238 863 хэшей. Тяжёлый, зараза. Но ради тебя донесу!' },
 
-    // Снеговик — классика
     { s:'snowman', d:D, t:'Боже, Даниил Деткин создал меня в обличии снеговика? Ёлки-палки, я же хотел стать мэром или президентом.' },
     { s:'snowman', d:D, t:'Я не толстый, я утеплённый. Всё ради сохранения твоих нервов.' },
     { s:'snowman', d:D, t:'Каждый раз, когда ты чистишь снег — я худею. Прекрати это немедленно!' },
@@ -1868,8 +1888,6 @@
     { s:'snowman', d:D, t:'Я не таю. Я оптимизируюсь под погоду.' },
     { s:'snowman', d:D, t:'Морковка — это не просто нос. Это ещё и индикатор защиты от фишинга.' },
     { s:'snowman', d:D, t:'Меня слепили ради праздника. А я стал лицом FouseGuard. Карьера пошла в гору!' },
-
-    // Снеговик — новые
     { s:'snowman', d:D, t:'Мне сказали: «Будешь умным». Я согласился. Теперь я Снеговик-Оптимист, а не просто снежный ком.' },
     { s:'snowman', d:D, t:'Мой план на 2027: перегнать Microsoft Defender по популярности. Снег растает, а имя останется.' },
     { s:'snowman', d:D, t:'Спрашивают: «Почему нос оранжевый?» Отвечаю: «Это индикатор загрузки. Пока оранжевый — я работаю».' },
@@ -1885,7 +1903,6 @@
     { s:'snowman', d:D, t:'В следующей версии я обещаю стать ещё пушистее. Это единственное обновление, которое я одобряю.' },
     { s:'snowman', d:D, t:'Учёные доказали: 9 из 10 снеговиков против вирусов. Десятый — это я, я полностью против.' },
 
-    // Дети — истории про снежки
     { s:'kids', d:D, t:'Ваня кинул снежок в Петю. Петя — в Ваню. Оба записались в тестировщики FouseGuard: стрессоустойчивость 100%.' },
     { s:'kids', d:D, t:'Маша попала в Диму 14 раз подряд. Дима — в неё 15. Матч-реванш — завтра в 10:00.' },
     { s:'kids', d:D, t:'Мальчик бросил снежок в другого мальчика, но промазал. Снежок попал в снег. Снег — в снег. Жертв нет.' },
@@ -1927,6 +1944,7 @@
 })();
 </script>
 <!-- WINTER BUBBLES END -->
+
 
   </div>
 
