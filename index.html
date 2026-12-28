@@ -2437,33 +2437,28 @@
 <!-- EVO LIGHTBOX FIX END -->
 
 
+  
   <!-- VISITOR COUNTER JS START -->
   <script>
     (function() {
       var el = document.getElementById('visit-count');
       if (!el) return;
 
-      function setVal(v) {
-        if (typeof v === 'number' && !isNaN(v)) {
-          el.textContent = v.toLocaleString('ru-RU');
-          return true;
-        }
-        return false;
-      }
+      var NAMESPACE = 'fouse18.github.io';
+      var KEY = 'visits';
+      var API = 'https://api.countapi.xyz/hit/' + NAMESPACE + '/' + KEY;
 
-      // 1) visitor-badge.laobi.icu
-      fetch('https://visitor-badge.laobi.icu/get?page_id=fouse18.github.io')
+      fetch(API)
         .then(function(r) { return r.json(); })
-        .then(function(d) { if (d && setVal(d.value)) return; throw new Error(); })
+        .then(function(data) {
+          if (data && typeof data.value === 'number') {
+            el.textContent = data.value.toLocaleString('ru-RU');
+          } else {
+            el.textContent = '—';
+          }
+        })
         .catch(function() {
-          // 2) CounterAPI fallback
-          return fetch('https://api.counterapi.dev/v1/fouse18/fouseguard-site/up')
-            .then(function(r) { return r.json(); })
-            .then(function(d) {
-              if (d && setVal(d.value)) return;
-              el.textContent = '—';
-            })
-            .catch(function() { el.textContent = '—'; });
+          el.textContent = '—';
         });
     })();
   </script>
