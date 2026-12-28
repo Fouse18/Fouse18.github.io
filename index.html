@@ -2438,21 +2438,24 @@
 
 
   
+  
   <!-- VISITOR COUNTER JS START -->
   <script>
     (function() {
       var el = document.getElementById('visit-count');
       if (!el) return;
 
+      // Abacus: бесплатный counting API без регистрации
       var NAMESPACE = 'fouse18.github.io';
       var KEY = 'visits';
-      var API = 'https://api.countapi.xyz/hit/' + NAMESPACE + '/' + KEY;
+      var HIT_URL = 'https://abacus.jasoncameron.dev/hit/' + NAMESPACE + '/' + KEY;
 
-      fetch(API)
+      fetch(HIT_URL)
         .then(function(r) { return r.json(); })
         .then(function(data) {
-          if (data && typeof data.value === 'number') {
-            el.textContent = data.value.toLocaleString('ru-RU');
+          // Abacus возвращает { count: число }
+          if (data && typeof data.count === 'number') {
+            el.textContent = data.count.toLocaleString('ru-RU');
           } else {
             el.textContent = '—';
           }
