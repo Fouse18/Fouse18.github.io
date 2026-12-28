@@ -1,5 +1,5 @@
 {
   "latest_version": "7.5",
   "download_url": "https://github.com/Fouse18/fouseguard-updates/releases/download/v7.5/FouseGuard_v7.5.exe",
-  "changelog": "• Детект вырос до 99.3% (1071 образец).\n• Ransomware — 100% (316/317).\n• ZIP-сканер с AES и YARA внутри архивов.\n• Обновлённый Behavior Monitor.\n• SmartScanDialog и окно находок.\n• 14 тем оформления и сцены.\n• Возвращение Игрового режима.\n• Новый дизайн: sidebar и Editorial Big Type."
+  "changelog": "• FouseGuard Антивирус Гибрид: детект 99.7% (1068/1071) и FP 0.30% на 10962 файлах.\n• Ransomware 100%, Backdoor 99.8%, .NET 84%.\n• RAR и 7z сканирование + детект фейк-архивов.\n• 154 YARA-правила, FouseFuzzy V2 (2824/820), 238 863 хэшей.\n• Кнопка «Это ложное», драйвер-апдейтер, 14 тем + сцены.\n• Впереди v8.0: AMSI, Light Sandbox, ML, YARA 300+."
 }
