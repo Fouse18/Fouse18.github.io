@@ -408,6 +408,30 @@
       background: rgba(10,16,36,0.8); color: #fff; font-size: 20px; cursor: pointer;
     }
 /* EVOLUTION CSS END */
+/* VISITOR COUNTER CSS */
+  .visitor-counter {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(10,16,36,0.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,229,255,0.35);
+    box-shadow: 0 0 24px rgba(0,229,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.04);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 13px; color: rgba(230,236,255,0.8);
+    white-space: nowrap;
+  }
+  .visitor-counter .vc-icon { font-size: 16px; color: #00e5ff; }
+  .visitor-counter .vc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: 16px; color: #00e5ff;
+    text-shadow: 0 0 12px rgba(0,229,255,0.55);
+  }
+  @media (max-width: 1024px) {
+    .visitor-counter { padding: 8px 14px; font-size: 12px; }
+    .visitor-counter .vc-num { font-size: 14px; }
+  }
+/* VISITOR COUNTER CSS END */
 </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -482,10 +506,20 @@
             </span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight">
-            <span class="gradient-text neon-text">FouseGuard</span><br class="hidden sm:block"/>
-            <span class="text-white">Antivirus</span>
-          </h1>
+          <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-start lg:gap-6">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight shrink-0">
+              <span class="gradient-text neon-text">FouseGuard</span><br class="hidden sm:block"/>
+              <span class="text-white">Antivirus</span>
+            </h1>
+
+            <!-- VISITOR COUNTER START -->
+            <div class="visitor-counter mt-4 lg:mt-0 mx-auto lg:mx-0 shrink-0" title="Реальные посещения сайта">
+              <span class="vc-icon">👁</span>
+              <span>Посещений сайта:</span>
+              <span id="visit-count" class="vc-num">…</span>
+            </div>
+            <!-- VISITOR COUNTER END -->
+          </div>
 
           <p class="mt-5 text-base sm:text-lg md:text-xl text-white/65 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
             Твой ПК под защитой. Твой FPS на максимуме.<br class="hidden sm:block"/>
@@ -513,56 +547,7 @@
           </div>
 
           
-<!-- VISITOR COUNTER START -->
-<style>
-  .visitor-counter {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 8px 16px; margin-top: 18px;
-    border-radius: 9999px;
-    background: rgba(10,16,36,0.72);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(0,229,255,0.32);
-    box-shadow: 0 0 22px rgba(0,229,255,0.14);
-    font-family: 'Manrope', system-ui, sans-serif;
-    font-size: 13px; color: rgba(230,236,255,0.75);
-    pointer-events: none;
-  }
-  .visitor-counter .vc-icon { font-size: 15px; color: #00e5ff; }
-  .visitor-counter .vc-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 700; color: #00e5ff;
-    text-shadow: 0 0 10px rgba(0,229,255,0.5);
-  }
-  @media (max-width: 640px) {
-    .visitor-counter { font-size: 12px; padding: 6px 14px; }
-  }
-</style>
 
-<div class="visitor-counter" title="Реальные посещения сайта">
-  <span class="vc-icon">👁</span>
-  <span>Посещений сайта:</span>
-  <span id="visit-count" class="vc-num">…</span>
-</div>
-
-<script>
-(function() {
-  var el = document.getElementById('visit-count');
-  if (!el) return;
-  fetch('https://api.counterapi.dev/v1/fouse18/fouseguard-site/up')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      if (data && typeof data.value !== 'undefined') {
-        el.textContent = data.value.toLocaleString('ru-RU');
-      } else {
-        el.textContent = '—';
-      }
-    })
-    .catch(function() {
-      el.textContent = '—';
-    });
-})();
-</script>
-<!-- VISITOR COUNTER END -->
 <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto lg:mx-0">
             <div class="glass px-3 py-3 text-center">
               <div class="stat text-neon text-lg sm:text-xl font-bold">24/7</div>
@@ -1428,6 +1413,30 @@
     position: absolute; inset: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 0;
   }
+/* VISITOR COUNTER CSS */
+  .visitor-counter {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(10,16,36,0.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,229,255,0.35);
+    box-shadow: 0 0 24px rgba(0,229,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.04);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 13px; color: rgba(230,236,255,0.8);
+    white-space: nowrap;
+  }
+  .visitor-counter .vc-icon { font-size: 16px; color: #00e5ff; }
+  .visitor-counter .vc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: 16px; color: #00e5ff;
+    text-shadow: 0 0 12px rgba(0,229,255,0.55);
+  }
+  @media (max-width: 1024px) {
+    .visitor-counter { padding: 8px 14px; font-size: 12px; }
+    .visitor-counter .vc-num { font-size: 14px; }
+  }
+/* VISITOR COUNTER CSS END */
 </style>
 <canvas id="star-canvas" aria-hidden="true"></canvas>
 <script>
@@ -2086,6 +2095,30 @@
     #bubble-snowman { left: 6px; bottom: calc(8px + 105px * 1.12); max-width: 165px; font-size: 11px; }
     #bubble-kids { left: 14%; bottom: calc(45px + 155px * 0.52); max-width: 160px; font-size: 11px; }
   }
+/* VISITOR COUNTER CSS */
+  .visitor-counter {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(10,16,36,0.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,229,255,0.35);
+    box-shadow: 0 0 24px rgba(0,229,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.04);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 13px; color: rgba(230,236,255,0.8);
+    white-space: nowrap;
+  }
+  .visitor-counter .vc-icon { font-size: 16px; color: #00e5ff; }
+  .visitor-counter .vc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: 16px; color: #00e5ff;
+    text-shadow: 0 0 12px rgba(0,229,255,0.55);
+  }
+  @media (max-width: 1024px) {
+    .visitor-counter { padding: 8px 14px; font-size: 12px; }
+    .visitor-counter .vc-num { font-size: 14px; }
+  }
+/* VISITOR COUNTER CSS END */
 </style>
 
 <div id="bubble-santa" class="winter-bubble" aria-hidden="true"></div>
@@ -2355,6 +2388,30 @@
   #evo-lightbox.open { display: flex !important; }
   #evo-lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 1rem; border: 1px solid rgba(0,229,255,0.4); box-shadow: 0 0 60px rgba(0,229,255,0.3); }
   #evo-lightbox-close { position: fixed; top: 18px; right: 22px; width: 42px; height: 42px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(10,16,36,0.9); color: #fff; font-size: 20px; cursor: pointer; z-index: 1000000; }
+/* VISITOR COUNTER CSS */
+  .visitor-counter {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(10,16,36,0.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,229,255,0.35);
+    box-shadow: 0 0 24px rgba(0,229,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.04);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 13px; color: rgba(230,236,255,0.8);
+    white-space: nowrap;
+  }
+  .visitor-counter .vc-icon { font-size: 16px; color: #00e5ff; }
+  .visitor-counter .vc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: 16px; color: #00e5ff;
+    text-shadow: 0 0 12px rgba(0,229,255,0.55);
+  }
+  @media (max-width: 1024px) {
+    .visitor-counter { padding: 8px 14px; font-size: 12px; }
+    .visitor-counter .vc-num { font-size: 14px; }
+  }
+/* VISITOR COUNTER CSS END */
 </style>
 <div id="evo-lightbox" onclick="if(event.target.id!=='evo-lightbox-img')this.classList.remove('open')">
   <button id="evo-lightbox-close" aria-label="Закрыть">✕</button>
@@ -2380,5 +2437,36 @@
 <!-- EVO LIGHTBOX FIX END -->
 
 
+  <!-- VISITOR COUNTER JS START -->
+  <script>
+    (function() {
+      var el = document.getElementById('visit-count');
+      if (!el) return;
+
+      function setVal(v) {
+        if (typeof v === 'number' && !isNaN(v)) {
+          el.textContent = v.toLocaleString('ru-RU');
+          return true;
+        }
+        return false;
+      }
+
+      // 1) visitor-badge.laobi.icu
+      fetch('https://visitor-badge.laobi.icu/get?page_id=fouse18.github.io')
+        .then(function(r) { return r.json(); })
+        .then(function(d) { if (d && setVal(d.value)) return; throw new Error(); })
+        .catch(function() {
+          // 2) CounterAPI fallback
+          return fetch('https://api.counterapi.dev/v1/fouse18/fouseguard-site/up')
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+              if (d && setVal(d.value)) return;
+              el.textContent = '—';
+            })
+            .catch(function() { el.textContent = '—'; });
+        });
+    })();
+  </script>
+  <!-- VISITOR COUNTER JS END -->
 </body>
 </html>
