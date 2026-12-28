@@ -1811,6 +1811,106 @@
       </svg>
     </div>
     <canvas id="snow-canvas"></canvas>
+<!-- WINTER BUBBLES START -->
+<style>
+  /* Пузыри внутри зимней сцены — значит ПОЗАДИ основного текста */
+  .winter-bubble {
+    position: absolute; z-index: 6; max-width: 270px; padding: 9px 12px;
+    border-radius: 12px; background: rgba(10,16,36,0.86);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,229,255,0.35); color: #e6ecff;
+    font-family: 'Manrope', system-ui, sans-serif; font-size: 12.5px; line-height: 1.45;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.45), 0 0 22px rgba(0,229,255,0.16);
+    pointer-events: none; opacity: 0; transform: translateY(6px) scale(0.96);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .winter-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+  .winter-bubble::after {
+    content:''; position:absolute; width:0; height:0;
+    left: 50%; bottom: -8px; transform: translateX(-50%);
+    border: 8px solid transparent; border-top-color: rgba(10,16,36,0.86);
+  }
+
+  /* Дед Мороз — чуть левее, прямо над санями */
+  #bubble-santa {
+    top: 36px; left: calc(1.5% + min(440px, 31vw) * 0.36);
+    border-color: rgba(255,77,109,0.5);
+  }
+
+  /* Снеговик — над головой */
+  #bubble-snowman {
+    left: 12px; bottom: calc(12px + clamp(115px, 10vw, 165px) * 1.18);
+    border-color: rgba(0,229,255,0.5);
+  }
+
+  /* Дети — над ними */
+  #bubble-kids {
+    left: 26%; bottom: calc(70px + clamp(210px, 21vw, 310px) * 0.66);
+    border-color: rgba(224,179,84,0.5);
+  }
+
+  @media (max-width: 1024px) {
+    #bubble-santa { top: 95px; left: 8px; max-width: 190px; }
+  }
+  @media (max-width: 768px) {
+    #bubble-santa { top: 88px; left: 16px; max-width: 170px; font-size: 11px; }
+    #bubble-snowman { left: 6px; bottom: calc(8px + 105px * 1.12); max-width: 165px; font-size: 11px; }
+    #bubble-kids { left: 14%; bottom: calc(52px + 155px * 0.62); max-width: 160px; font-size: 11px; }
+  }
+</style>
+
+<div id="bubble-santa" class="winter-bubble" aria-hidden="true"></div>
+<div id="bubble-snowman" class="winter-bubble" aria-hidden="true"></div>
+<div id="bubble-kids" class="winter-bubble" aria-hidden="true"></div>
+
+<script>
+(function() {
+  var bubbles = {
+    santa: document.getElementById('bubble-santa'),
+    snowman: document.getElementById('bubble-snowman'),
+    kids: document.getElementById('bubble-kids')
+  };
+  if (!bubbles.santa) return;
+
+  var queue = [
+    { speaker: 'santa',   duration: 9000, text: 'С Наступающим, дружище! Пусть в 2027-м твой FPS будет 1000, диск — чистый, а вирусы — только в теории! 🎄' },
+    { speaker: 'snowman', duration: 5000, text: 'Боже, Даниил Деткин создал меня в обличии снеговика? Ёлки-палки, я же хотел стать мэром или президентом.' },
+    { speaker: 'kids',    duration: 5000, text: 'Ваня кинул снежок в Петю. Петя — в Ваню. Оба записались в тестировщики FouseGuard: стрессоустойчивость 100%.' },
+    { speaker: 'snowman', duration: 5000, text: 'Я не толстый, я утеплённый. Всё ради сохранения твоих нервов.' },
+    { speaker: 'kids',    duration: 5000, text: 'Маша попала в Диму 14 раз подряд. Дима — в неё 15. Матч-реванш — завтра в 10:00.' },
+    { speaker: 'snowman', duration: 5000, text: 'Каждый раз, когда ты чистишь снег — я худею. Прекрати это немедленно!' },
+    { speaker: 'kids',    duration: 5000, text: 'Мальчик бросил снежок в другого мальчика, но промазал. Снежок попал в снег. Снег — в снег. Жертв нет.' },
+    { speaker: 'snowman', duration: 5000, text: 'Метла? Это не метла, это RGB-палка с подсветкой нового поколения.' },
+    { speaker: 'kids',    duration: 5000, text: 'Двое детей лепили снеговика. Получился ФоусГвард с метлой и защитой от всех снежков. Снеговик был против.' },
+    { speaker: 'snowman', duration: 5000, text: 'Я не таю. Я оптимизируюсь под погоду.' },
+    { speaker: 'kids',    duration: 5000, text: 'Петя целился в Васю 20 секунд. В итоге попал в окно. Бабушка вышла. Петя убежал со скоростью 20 км/ч. Рекорд!' },
+    { speaker: 'snowman', duration: 5000, text: 'Морковка — это не просто нос. Это ещё и индикатор защиты от фишинга.' },
+    { speaker: 'snowman', duration: 5000, text: 'Меня слепили ради праздника. А я стал лицом FouseGuard. Карьера пошла в гору!' }
+  ];
+
+  var idx = 0, timeoutId = null;
+
+  function hideAll() {
+    for (var k in bubbles) { if (bubbles[k]) bubbles[k].classList.remove('show'); }
+  }
+  function show(item) {
+    hideAll();
+    var el = bubbles[item.speaker];
+    if (el) {
+      el.textContent = item.text;
+      el.classList.add('show');
+    }
+    timeoutId = setTimeout(next, item.duration);
+  }
+  function next() {
+    idx = (idx + 1) % queue.length;
+    show(queue[idx]);
+  }
+
+  setTimeout(function() { show(queue[0]); }, 1400);
+})();
+</script>
+<!-- WINTER BUBBLES END -->
   </div>
 
   <script>
@@ -2018,198 +2118,6 @@
 </script>
 <!-- EVO LIGHTBOX FIX END -->
 
-<!-- WINTER TALK START -->
-<style>
-  .winter-talk {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-    width: min(440px, calc(100vw - 32px));
-    z-index: 45; padding: 14px 16px 12px;
-    border-radius: 16px;
-    background: rgba(10, 16, 36, 0.86);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(0,229,255,0.28);
-    box-shadow: 0 0 30px rgba(0,229,255,0.16), 0 8px 28px rgba(0,0,0,0.5);
-    color: #e6ecff; font-family: 'Manrope', system-ui, sans-serif;
-    transition: opacity .4s ease, transform .4s ease;
-    cursor: pointer;
-  }
-  .winter-talk.hidden { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
-  .wt-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .wt-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.4); flex-shrink: 0; }
-  .wt-name { font-weight: 800; font-size: 13px; letter-spacing: 0.02em; color: #fff; flex: 1; }
-  .wt-close { width: 24px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 14px; cursor: pointer; display: grid; place-items: center; line-height: 1; }
-  .wt-close:hover { background: rgba(255,255,255,0.16); }
-  .wt-text { font-size: 14px; line-height: 1.55; color: rgba(230,236,255,0.92); min-height: 44px; }
-  .wt-progress { height: 3px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 10px; overflow: hidden; }
-  .wt-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #00e5ff, #b445ff); border-radius: 999px; }
 
-  .santa-sky, .snowman-art, .kids-play-wrap { transition: filter .4s ease, opacity .4s ease; }
-  #winter-scene.speaking-santa .santa-sky { filter: drop-shadow(0 0 32px rgba(255,77,109,0.55)) drop-shadow(0 0 12px rgba(224,179,84,0.5)); opacity: 0.95; }
-  #winter-scene.speaking-snowman .snowman-art { filter: drop-shadow(0 0 32px rgba(0,229,255,0.55)); opacity: 0.95; }
-  #winter-scene.speaking-kids .kids-play-wrap { filter: drop-shadow(0 0 28px rgba(224,179,84,0.6)); opacity: 1; }
-
-  /* Речевые пузыри над персонажами */
-  .winter-bubble {
-    position: fixed; z-index: 30; max-width: 250px; padding: 8px 11px;
-    border-radius: 12px; background: rgba(10,16,36,0.9);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(0,229,255,0.35); color: #e6ecff;
-    font-family: 'Manrope', system-ui, sans-serif; font-size: 12px; line-height: 1.45;
-    box-shadow: 0 6px 22px rgba(0,0,0,0.45), 0 0 22px rgba(0,229,255,0.18);
-    pointer-events: none; opacity: 0; transform: translateY(6px) scale(0.96);
-    transition: opacity .25s ease, transform .25s ease;
-  }
-  .winter-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
-  .winter-bubble::after { content:''; position:absolute; width:0; height:0; }
-
-  #bubble-santa {
-    top: 52px; left: calc(1.5% + min(440px, 31vw) + 10px);
-    border-color: rgba(255,77,109,0.5);
-  }
-  #bubble-santa::after {
-    left: -8px; top: 50%; transform: translateY(-50%);
-    border: 8px solid transparent; border-right-color: rgba(10,16,36,0.9);
-  }
-
-  #bubble-snowman {
-    left: 14px; bottom: calc(6px + clamp(115px, 10vw, 165px) * 1.18);
-    border-color: rgba(0,229,255,0.5);
-  }
-  #bubble-snowman::after {
-    bottom: -8px; left: 22px;
-    border: 8px solid transparent; border-top-color: rgba(10,16,36,0.9);
-  }
-
-  #bubble-kids {
-    left: 26%; bottom: calc(68px + clamp(210px, 21vw, 310px) * 0.68);
-    border-color: rgba(224,179,84,0.5);
-  }
-  #bubble-kids::after {
-    bottom: -8px; left: 22px;
-    border: 8px solid transparent; border-top-color: rgba(10,16,36,0.9);
-  }
-
-  @media (max-width: 1024px) {
-    #bubble-santa { left: 8px; top: 130px; max-width: 190px; }
-  }
-  @media (max-width: 768px) {
-    .winter-talk { bottom: 88px; padding: 12px 14px 10px; }
-    .wt-text { font-size: 13px; }
-    #bubble-santa { display: none; }
-    #bubble-snowman { left: 6px; bottom: calc(4px + 105px * 1.12); max-width: 170px; font-size: 11px; }
-    #bubble-kids { left: 14%; bottom: calc(50px + 155px * 0.62); max-width: 160px; font-size: 11px; }
-  }
-</style>
-
-<!-- Пузыри над персонажами -->
-<div id="bubble-santa" class="winter-bubble" aria-hidden="true"></div>
-<div id="bubble-snowman" class="winter-bubble" aria-hidden="true"></div>
-<div id="bubble-kids" class="winter-bubble" aria-hidden="true"></div>
-
-<!-- Нижняя карточка -->
-<div id="winter-talk" class="winter-talk hidden" role="dialog" aria-live="polite">
-  <div class="wt-head">
-    <div class="wt-avatar" id="wt-avatar">🎅</div>
-    <div class="wt-name" id="wt-name">Дед Мороз</div>
-    <button class="wt-close" id="wt-close" aria-label="Закрыть">×</button>
-  </div>
-  <div class="wt-text" id="wt-text"></div>
-  <div class="wt-progress"><div class="wt-progress-bar" id="wt-progress-bar"></div></div>
-</div>
-
-<script>
-(function() {
-  var talk = document.getElementById('winter-talk');
-  if (!talk) return;
-  var scene = document.getElementById('winter-scene');
-  var avatarEl = document.getElementById('wt-avatar');
-  var nameEl = document.getElementById('wt-name');
-  var textEl = document.getElementById('wt-text');
-  var barEl = document.getElementById('wt-progress-bar');
-  var closeBtn = document.getElementById('wt-close');
-  var bubbles = {
-    santa: document.getElementById('bubble-santa'),
-    snowman: document.getElementById('bubble-snowman'),
-    kids: document.getElementById('bubble-kids')
-  };
-
-  var queue = [
-    { speaker: 'santa',   duration: 9000, avatar: '🎅', name: 'Дед Мороз',         text: 'С Наступающим, дружище! Пусть в 2027-м твой FPS будет 1000, диск — чистый, а вирусы — только в теории! 🎄' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Боже, Даниил Деткин создал меня в обличии снеговика? Ёлки-палки, я же хотел стать мэром или президентом.' },
-    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Ваня кинул снежок в Петю. Петя — в Ваню. Оба записались в тестировщики FouseGuard: стрессоустойчивость 100%.' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Я не толстый, я утеплённый. Всё ради сохранения твоих нервов.' },
-    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Маша попала в Диму 14 раз подряд. Дима — в неё 15. Матч-реванш — завтра в 10:00.' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Каждый раз, когда ты чистишь снег — я худею. Прекрати это немедленно!' },
-    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Мальчик бросил снежок в другого мальчика, но промазал. Снежок попал в снег. Снег — в снег. Жертв нет.' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Метла? Это не метла, это RGB-палка с подсветкой нового поколения.' },
-    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Двое детей лепили снеговика. Получился ФоусГвард с метлой и защитой от всех снежков. Снеговик был против.' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Я не таю. Я оптимизируюсь под погоду.' },
-    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Петя целился в Васю 20 секунд. В итоге попал в окно. Бабушка вышла. Петя убежал со скоростью 20 км/ч. Рекорд!' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Морковка — это не просто нос. Это ещё и индикатор защиты от фишинга.' },
-    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Меня слепили ради праздника. А я стал лицом FouseGuard. Карьера пошла в гору!' }
-  ];
-
-  var idx = 0, closed = false, timeoutId = null, rafId = null, startTime = 0, duration = 0;
-
-  function setSpeaker(sp) {
-    if (!scene) return;
-    scene.classList.remove('speaking-santa', 'speaking-snowman', 'speaking-kids');
-    if (sp) scene.classList.add('speaking-' + sp);
-  }
-  function hideBubbles() {
-    for (var k in bubbles) { if (bubbles[k]) bubbles[k].classList.remove('show'); }
-  }
-  function showBubble(sp, txt) {
-    hideBubbles();
-    var el = bubbles[sp];
-    if (!el) return;
-    el.textContent = txt;
-    el.classList.add('show');
-  }
-  function updateProgress() {
-    if (!barEl || closed) return;
-    var pct = Math.min(100, ((Date.now() - startTime) / duration) * 100);
-    barEl.style.width = pct + '%';
-    if (pct < 100) rafId = requestAnimationFrame(updateProgress);
-  }
-  function shortText(t) {
-    return t.length > 110 ? t.slice(0, 108) + '…' : t;
-  }
-  function show(item) {
-    if (closed) return;
-    avatarEl.textContent = item.avatar;
-    nameEl.textContent = item.name;
-    textEl.textContent = item.text;
-    setSpeaker(item.speaker);
-    showBubble(item.speaker, shortText(item.text));
-    talk.classList.remove('hidden');
-    barEl.style.width = '0%';
-    startTime = Date.now();
-    duration = item.duration;
-    cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(updateProgress);
-    clearTimeout(timeoutId);
-    timeoutId = setTimeout(next, item.duration);
-  }
-  function next() {
-    if (closed) return;
-    idx = (idx + 1) % queue.length;
-    show(queue[idx]);
-  }
-  closeBtn.addEventListener('click', function(e) {
-    e.stopPropagation();
-    closed = true;
-    clearTimeout(timeoutId);
-    cancelAnimationFrame(rafId);
-    talk.classList.add('hidden');
-    hideBubbles();
-    setSpeaker(null);
-  });
-  talk.addEventListener('click', function() { if (!closed) next(); });
-
-  setTimeout(function() { show(queue[0]); }, 1400);
-})();
-</script>
-<!-- WINTER TALK END -->
 </body>
 </html>
