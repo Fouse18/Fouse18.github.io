@@ -2017,6 +2017,7 @@
 })();
 </script>
 <!-- EVO LIGHTBOX FIX END -->
+
 <!-- WINTER TALK START -->
 <style>
   .winter-talk {
@@ -2041,13 +2042,71 @@
   .wt-text { font-size: 14px; line-height: 1.55; color: rgba(230,236,255,0.92); min-height: 44px; }
   .wt-progress { height: 3px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 10px; overflow: hidden; }
   .wt-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #00e5ff, #b445ff); border-radius: 999px; }
+
   .santa-sky, .snowman-art, .kids-play-wrap { transition: filter .4s ease, opacity .4s ease; }
   #winter-scene.speaking-santa .santa-sky { filter: drop-shadow(0 0 32px rgba(255,77,109,0.55)) drop-shadow(0 0 12px rgba(224,179,84,0.5)); opacity: 0.95; }
   #winter-scene.speaking-snowman .snowman-art { filter: drop-shadow(0 0 32px rgba(0,229,255,0.55)); opacity: 0.95; }
   #winter-scene.speaking-kids .kids-play-wrap { filter: drop-shadow(0 0 28px rgba(224,179,84,0.6)); opacity: 1; }
-  @media (max-width: 640px) { .winter-talk { bottom: 88px; padding: 12px 14px 10px; } .wt-text { font-size: 13px; } }
+
+  /* Речевые пузыри над персонажами */
+  .winter-bubble {
+    position: fixed; z-index: 30; max-width: 250px; padding: 8px 11px;
+    border-radius: 12px; background: rgba(10,16,36,0.9);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,229,255,0.35); color: #e6ecff;
+    font-family: 'Manrope', system-ui, sans-serif; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.45), 0 0 22px rgba(0,229,255,0.18);
+    pointer-events: none; opacity: 0; transform: translateY(6px) scale(0.96);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .winter-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+  .winter-bubble::after { content:''; position:absolute; width:0; height:0; }
+
+  #bubble-santa {
+    top: 52px; left: calc(1.5% + min(440px, 31vw) + 10px);
+    border-color: rgba(255,77,109,0.5);
+  }
+  #bubble-santa::after {
+    left: -8px; top: 50%; transform: translateY(-50%);
+    border: 8px solid transparent; border-right-color: rgba(10,16,36,0.9);
+  }
+
+  #bubble-snowman {
+    left: 14px; bottom: calc(6px + clamp(115px, 10vw, 165px) * 1.18);
+    border-color: rgba(0,229,255,0.5);
+  }
+  #bubble-snowman::after {
+    bottom: -8px; left: 22px;
+    border: 8px solid transparent; border-top-color: rgba(10,16,36,0.9);
+  }
+
+  #bubble-kids {
+    left: 26%; bottom: calc(68px + clamp(210px, 21vw, 310px) * 0.68);
+    border-color: rgba(224,179,84,0.5);
+  }
+  #bubble-kids::after {
+    bottom: -8px; left: 22px;
+    border: 8px solid transparent; border-top-color: rgba(10,16,36,0.9);
+  }
+
+  @media (max-width: 1024px) {
+    #bubble-santa { left: 8px; top: 130px; max-width: 190px; }
+  }
+  @media (max-width: 768px) {
+    .winter-talk { bottom: 88px; padding: 12px 14px 10px; }
+    .wt-text { font-size: 13px; }
+    #bubble-santa { display: none; }
+    #bubble-snowman { left: 6px; bottom: calc(4px + 105px * 1.12); max-width: 170px; font-size: 11px; }
+    #bubble-kids { left: 14%; bottom: calc(50px + 155px * 0.62); max-width: 160px; font-size: 11px; }
+  }
 </style>
 
+<!-- Пузыри над персонажами -->
+<div id="bubble-santa" class="winter-bubble" aria-hidden="true"></div>
+<div id="bubble-snowman" class="winter-bubble" aria-hidden="true"></div>
+<div id="bubble-kids" class="winter-bubble" aria-hidden="true"></div>
+
+<!-- Нижняя карточка -->
 <div id="winter-talk" class="winter-talk hidden" role="dialog" aria-live="polite">
   <div class="wt-head">
     <div class="wt-avatar" id="wt-avatar">🎅</div>
@@ -2068,9 +2127,14 @@
   var textEl = document.getElementById('wt-text');
   var barEl = document.getElementById('wt-progress-bar');
   var closeBtn = document.getElementById('wt-close');
+  var bubbles = {
+    santa: document.getElementById('bubble-santa'),
+    snowman: document.getElementById('bubble-snowman'),
+    kids: document.getElementById('bubble-kids')
+  };
 
   var queue = [
-    { speaker: 'santa',   duration: 9000, avatar: '🎅', name: 'Дед Мороз',         text: 'С Наступающим, дружище! Пусть в 2027-м твой FPS будет 1000, диск — чистый, а вирусы — только в теории. Дедушка Мороз уже проверил: ложных срабатываний 0. С праздником! 🎄' },
+    { speaker: 'santa',   duration: 9000, avatar: '🎅', name: 'Дед Мороз',         text: 'С Наступающим, дружище! Пусть в 2027-м твой FPS будет 1000, диск — чистый, а вирусы — только в теории! 🎄' },
     { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Боже, Даниил Деткин создал меня в обличии снеговика? Ёлки-палки, я же хотел стать мэром или президентом.' },
     { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Ваня кинул снежок в Петю. Петя — в Ваню. Оба записались в тестировщики FouseGuard: стрессоустойчивость 100%.' },
     { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Я не толстый, я утеплённый. Всё ради сохранения твоих нервов.' },
@@ -2092,11 +2156,24 @@
     scene.classList.remove('speaking-santa', 'speaking-snowman', 'speaking-kids');
     if (sp) scene.classList.add('speaking-' + sp);
   }
+  function hideBubbles() {
+    for (var k in bubbles) { if (bubbles[k]) bubbles[k].classList.remove('show'); }
+  }
+  function showBubble(sp, txt) {
+    hideBubbles();
+    var el = bubbles[sp];
+    if (!el) return;
+    el.textContent = txt;
+    el.classList.add('show');
+  }
   function updateProgress() {
     if (!barEl || closed) return;
     var pct = Math.min(100, ((Date.now() - startTime) / duration) * 100);
     barEl.style.width = pct + '%';
     if (pct < 100) rafId = requestAnimationFrame(updateProgress);
+  }
+  function shortText(t) {
+    return t.length > 110 ? t.slice(0, 108) + '…' : t;
   }
   function show(item) {
     if (closed) return;
@@ -2104,6 +2181,7 @@
     nameEl.textContent = item.name;
     textEl.textContent = item.text;
     setSpeaker(item.speaker);
+    showBubble(item.speaker, shortText(item.text));
     talk.classList.remove('hidden');
     barEl.style.width = '0%';
     startTime = Date.now();
@@ -2124,6 +2202,7 @@
     clearTimeout(timeoutId);
     cancelAnimationFrame(rafId);
     talk.classList.add('hidden');
+    hideBubbles();
     setSpeaker(null);
   });
   talk.addEventListener('click', function() { if (!closed) next(); });
