@@ -2017,5 +2017,120 @@
 })();
 </script>
 <!-- EVO LIGHTBOX FIX END -->
+<!-- WINTER TALK START -->
+<style>
+  .winter-talk {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    width: min(440px, calc(100vw - 32px));
+    z-index: 45; padding: 14px 16px 12px;
+    border-radius: 16px;
+    background: rgba(10, 16, 36, 0.86);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0,229,255,0.28);
+    box-shadow: 0 0 30px rgba(0,229,255,0.16), 0 8px 28px rgba(0,0,0,0.5);
+    color: #e6ecff; font-family: 'Manrope', system-ui, sans-serif;
+    transition: opacity .4s ease, transform .4s ease;
+    cursor: pointer;
+  }
+  .winter-talk.hidden { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+  .wt-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .wt-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.4); flex-shrink: 0; }
+  .wt-name { font-weight: 800; font-size: 13px; letter-spacing: 0.02em; color: #fff; flex: 1; }
+  .wt-close { width: 24px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 14px; cursor: pointer; display: grid; place-items: center; line-height: 1; }
+  .wt-close:hover { background: rgba(255,255,255,0.16); }
+  .wt-text { font-size: 14px; line-height: 1.55; color: rgba(230,236,255,0.92); min-height: 44px; }
+  .wt-progress { height: 3px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .wt-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #00e5ff, #b445ff); border-radius: 999px; }
+  .santa-sky, .snowman-art, .kids-play-wrap { transition: filter .4s ease, opacity .4s ease; }
+  #winter-scene.speaking-santa .santa-sky { filter: drop-shadow(0 0 32px rgba(255,77,109,0.55)) drop-shadow(0 0 12px rgba(224,179,84,0.5)); opacity: 0.95; }
+  #winter-scene.speaking-snowman .snowman-art { filter: drop-shadow(0 0 32px rgba(0,229,255,0.55)); opacity: 0.95; }
+  #winter-scene.speaking-kids .kids-play-wrap { filter: drop-shadow(0 0 28px rgba(224,179,84,0.6)); opacity: 1; }
+  @media (max-width: 640px) { .winter-talk { bottom: 88px; padding: 12px 14px 10px; } .wt-text { font-size: 13px; } }
+</style>
+
+<div id="winter-talk" class="winter-talk hidden" role="dialog" aria-live="polite">
+  <div class="wt-head">
+    <div class="wt-avatar" id="wt-avatar">🎅</div>
+    <div class="wt-name" id="wt-name">Дед Мороз</div>
+    <button class="wt-close" id="wt-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="wt-text" id="wt-text"></div>
+  <div class="wt-progress"><div class="wt-progress-bar" id="wt-progress-bar"></div></div>
+</div>
+
+<script>
+(function() {
+  var talk = document.getElementById('winter-talk');
+  if (!talk) return;
+  var scene = document.getElementById('winter-scene');
+  var avatarEl = document.getElementById('wt-avatar');
+  var nameEl = document.getElementById('wt-name');
+  var textEl = document.getElementById('wt-text');
+  var barEl = document.getElementById('wt-progress-bar');
+  var closeBtn = document.getElementById('wt-close');
+
+  var queue = [
+    { speaker: 'santa',   duration: 9000, avatar: '🎅', name: 'Дед Мороз',         text: 'С Наступающим, дружище! Пусть в 2027-м твой FPS будет 1000, диск — чистый, а вирусы — только в теории. Дедушка Мороз уже проверил: ложных срабатываний 0. С праздником! 🎄' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Боже, Даниил Деткин создал меня в обличии снеговика? Ёлки-палки, я же хотел стать мэром или президентом.' },
+    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Ваня кинул снежок в Петю. Петя — в Ваню. Оба записались в тестировщики FouseGuard: стрессоустойчивость 100%.' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Я не толстый, я утеплённый. Всё ради сохранения твоих нервов.' },
+    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Маша попала в Диму 14 раз подряд. Дима — в неё 15. Матч-реванш — завтра в 10:00.' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Каждый раз, когда ты чистишь снег — я худею. Прекрати это немедленно!' },
+    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Мальчик бросил снежок в другого мальчика, но промазал. Снежок попал в снег. Снег — в снег. Жертв нет.' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Метла? Это не метла, это RGB-палка с подсветкой нового поколения.' },
+    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Двое детей лепили снеговика. Получился ФоусГвард с метлой и защитой от всех снежков. Снеговик был против.' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Я не таю. Я оптимизируюсь под погоду.' },
+    { speaker: 'kids',    duration: 5000, avatar: '🧒', name: 'Дворовые истории', text: 'Петя целился в Васю 20 секунд. В итоге попал в окно. Бабушка вышла. Петя убежал со скоростью 20 км/ч. Рекорд!' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Морковка — это не просто нос. Это ещё и индикатор защиты от фишинга.' },
+    { speaker: 'snowman', duration: 5000, avatar: '⛄', name: 'Снеговик-Оптимист', text: 'Меня слепили ради праздника. А я стал лицом FouseGuard. Карьера пошла в гору!' }
+  ];
+
+  var idx = 0, closed = false, timeoutId = null, rafId = null, startTime = 0, duration = 0;
+
+  function setSpeaker(sp) {
+    if (!scene) return;
+    scene.classList.remove('speaking-santa', 'speaking-snowman', 'speaking-kids');
+    if (sp) scene.classList.add('speaking-' + sp);
+  }
+  function updateProgress() {
+    if (!barEl || closed) return;
+    var pct = Math.min(100, ((Date.now() - startTime) / duration) * 100);
+    barEl.style.width = pct + '%';
+    if (pct < 100) rafId = requestAnimationFrame(updateProgress);
+  }
+  function show(item) {
+    if (closed) return;
+    avatarEl.textContent = item.avatar;
+    nameEl.textContent = item.name;
+    textEl.textContent = item.text;
+    setSpeaker(item.speaker);
+    talk.classList.remove('hidden');
+    barEl.style.width = '0%';
+    startTime = Date.now();
+    duration = item.duration;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(updateProgress);
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(next, item.duration);
+  }
+  function next() {
+    if (closed) return;
+    idx = (idx + 1) % queue.length;
+    show(queue[idx]);
+  }
+  closeBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    closed = true;
+    clearTimeout(timeoutId);
+    cancelAnimationFrame(rafId);
+    talk.classList.add('hidden');
+    setSpeaker(null);
+  });
+  talk.addEventListener('click', function() { if (!closed) next(); });
+
+  setTimeout(function() { show(queue[0]); }, 1400);
+})();
+</script>
+<!-- WINTER TALK END -->
 </body>
 </html>
